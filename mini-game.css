@@ -1,0 +1,97 @@
+/* Keep the two utility buttons in one consistent vertical stack. */
+body .scroll-to-top {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+}
+
+.boom-game-launcher {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    z-index: 999;
+}
+
+.boom-game-launcher svg { width: 25px; height: 25px; }
+.boom-game-launcher:hover { background: var(--secondary); }
+.boom-game-launcher:focus-visible,
+.boom-game button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.boom-game {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: calc(140px + env(safe-area-inset-bottom));
+    width: min(350px, calc(100vw - 36px));
+    max-height: calc(100dvh - 156px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel-solid);
+    color: var(--dark);
+    box-shadow: var(--shadow);
+    z-index: 1002;
+}
+
+.boom-game[hidden] { display: none; }
+.boom-game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.boom-game h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; color: inherit; }
+.boom-game-close {
+    width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px;
+    background: transparent; color: inherit; cursor: pointer; font-size: 1.4rem;
+}
+.boom-game-help { margin: 10px 0 14px; font-size: .82rem; color: var(--ink-muted); line-height: 1.5; }
+.boom-game-stats { display: flex; justify-content: space-between; gap: 8px; font-size: .82rem; }
+.boom-game-stats strong { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.boom-game-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 14px 0; }
+.boom-game-hole {
+    position: relative; aspect-ratio: 1.15; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--light); cursor: pointer; touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.boom-game-hole::after {
+    content: ''; position: absolute; width: 78%; height: 22%; bottom: 12%; left: 11%;
+    border-radius: 50%; background: var(--dark); opacity: .14; pointer-events: none;
+}
+.boom-game-mole {
+    position: absolute; width: 58%; height: 66%; bottom: 15%; left: 21%;
+    border-radius: 48% 48% 35% 35%; background: var(--primary);
+    transform: translateY(130%); transition: transform .12s ease-out;
+    pointer-events: none; z-index: 1;
+}
+.boom-game-mole::before {
+    content: ''; position: absolute; left: 27%; top: 30%; width: 10%; height: 12%;
+    background: #fff; border-radius: 50%; box-shadow: 18px 0 0 #fff;
+}
+.boom-game-mole::after {
+    content: ''; position: absolute; left: 34%; top: 53%; width: 32%; height: 23%;
+    border-radius: 50%; background: var(--secondary);
+}
+.boom-game-hole.is-up .boom-game-mole { transform: translateY(0); }
+.boom-game-hole.is-hit .boom-game-mole { background: var(--accent); transform: translateY(25%) rotate(-12deg); }
+.boom-game-hole:disabled { cursor: default; }
+.boom-game-status { min-height: 2.8em; margin: 0 0 12px; color: var(--ink-muted); font-size: .85rem; line-height: 1.4; }
+.boom-game-start {
+    width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 8px;
+    background: var(--primary); color: #fff; cursor: pointer; font-weight: 700;
+}
+.boom-game-start:disabled { opacity: .65; cursor: default; }
+@media (max-height: 600px) {
+    .boom-game { bottom: calc(82px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 100px - env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .boom-game-mole { transition: none; }
+}
