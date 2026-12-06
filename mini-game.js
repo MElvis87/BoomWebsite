@@ -4,11 +4,11 @@
     const launcher = document.createElement('button');
     launcher.className = 'boom-game-launcher';
     launcher.type = 'button';
-    launcher.setAttribute('aria-label', 'Open mini game');
+    launcher.setAttribute('aria-label', 'Open Boom Pop mini game');
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-controls', 'boom-game');
     launcher.setAttribute('aria-haspopup', 'dialog');
-    launcher.title = 'Play Mole Pop';
+    launcher.title = 'Play Boom Pop';
     // Inline icon keeps the launcher independent of external icon fonts.
     launcher.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10c2 0 3 2 3.5 4l1 7c.3 2-2 3-3.3 1.5L15 15H9l-3.2 3.5C4.5 20 2.2 19 2.5 17l1-7C4 8 5 6 7 6Z"/><path d="M7 9v5M4.5 11.5h5M16 10h.01M18 13h.01"/></svg>';
     document.body.append(launcher);
@@ -118,7 +118,7 @@
         panel.setAttribute('aria-labelledby', 'boom-game-title');
         panel.setAttribute('aria-describedby', 'boom-game-help');
         panel.innerHTML = `
-            <div class="boom-game-header"><h2 id="boom-game-title">Mole Pop</h2><button type="button" class="boom-game-close" aria-label="Close mini game">&times;</button></div>
+            <div class="boom-game-header"><h2 id="boom-game-title">Boom Pop</h2><button type="button" class="boom-game-close" aria-label="Close mini game">&times;</button></div>
             <p class="boom-game-help" id="boom-game-help">A 30-second creative break. Tap the moles! Hit five in a row for a bonus. Keyboard: 1–9, left to right.</p>
             <div class="boom-game-stats"><div>Score<strong data-game="score">0</strong></div><div>Time<strong data-game="time">30s</strong></div><div>Best<strong data-game="best">0</strong></div></div>
             <div class="boom-game-board" role="group" aria-label="Mole holes"></div>
@@ -132,7 +132,7 @@
             hole.className = 'boom-game-hole';
             hole.disabled = true;
             hole.setAttribute('aria-label', `Whack hole ${index + 1}`);
-            hole.innerHTML = '<span class="boom-game-mole" aria-hidden="true"></span>';
+            hole.innerHTML = '<span class="boom-game-mole" aria-hidden="true"></span><span class="boom-game-burst" aria-hidden="true"></span>';
             hole.addEventListener('click', () => hit(index));
             board.append(hole);
             return hole;

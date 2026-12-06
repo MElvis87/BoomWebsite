@@ -82,6 +82,31 @@ body .scroll-to-top {
 }
 .boom-game-hole.is-up .boom-game-mole { transform: translateY(0); }
 .boom-game-hole.is-hit .boom-game-mole { background: var(--accent); transform: translateY(25%) rotate(-12deg); }
+.boom-game-burst {
+    position: absolute; inset: 12% 16% 20%; z-index: 2;
+    display: grid; place-items: center; pointer-events: none;
+    border: 2px solid var(--accent); border-radius: 50%;
+    color: var(--accent); opacity: 0;
+}
+.boom-game-burst::before {
+    content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 -24px currentColor, 21px -12px currentColor,
+        21px 12px currentColor, 0 24px currentColor,
+        -21px 12px currentColor, -21px -12px currentColor;
+}
+.boom-game-burst::after {
+    content: 'POP!'; padding: 2px 4px; border-radius: 4px;
+    background: var(--panel-solid); color: var(--dark);
+    font-size: .65rem; font-weight: 800; line-height: 1.2;
+}
+.boom-game-hole.is-hit .boom-game-burst { animation: boom-game-pop 180ms ease-out both; }
+@keyframes boom-game-pop {
+    0% { opacity: 0; transform: scale(.35) rotate(-12deg); }
+    25% { opacity: 1; }
+    65% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.15) rotate(8deg); }
+}
 .boom-game-hole:disabled { cursor: default; }
 .boom-game-status { min-height: 2.8em; margin: 0 0 12px; color: var(--ink-muted); font-size: .85rem; line-height: 1.4; }
 .boom-game-start {
@@ -94,4 +119,5 @@ body .scroll-to-top {
 }
 @media (prefers-reduced-motion: reduce) {
     .boom-game-mole { transition: none; }
+    .boom-game-hole.is-hit .boom-game-burst { animation: none; opacity: 1; }
 }
