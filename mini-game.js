@@ -80,7 +80,12 @@
             target = (lastTarget + 1 + Math.floor(Math.random() * 8)) % 9;
             lastTarget = target;
             holes[target].classList.add('is-up');
-            nextPop = now + Math.max(520, 1050 - score * 12);
+            // Successful streaks shorten the window and widen timing variation.
+            // A miss resets the streak pressure; keep every window playable.
+            const pressure = Math.min(streak, 10);
+            const variation = 40 + pressure * 8;
+            nextPop = now + Math.max(440,
+                1050 - score * 12 - pressure * 14 + (Math.random() * 2 - 1) * variation);
         }
         timer = setTimeout(tick, 80);
     }
@@ -100,7 +105,8 @@
         holes[index].classList.add('is-hit');
         clearTarget();
         status.textContent = streak % 5 === 0 ? 'Five in a row! +3 bonus points.' : 'Pop! Keep it going.';
-        nextPop = performance.now() + 180;
+        // Leave time for the hit burst, with a less predictable next appearance.
+        nextPop = performance.now() + 180 + Math.random() * Math.max(20, 100 - streak * 8);
     }
 
     function close() {
@@ -119,7 +125,7 @@
         panel.setAttribute('aria-describedby', 'boom-game-help');
         panel.innerHTML = `
             <div class="boom-game-header"><h2 id="boom-game-title">Boom Pop</h2><button type="button" class="boom-game-close" aria-label="Close mini game">&times;</button></div>
-            <p class="boom-game-help" id="boom-game-help">A 30-second creative break. Tap the moles! Hit five in a row for a bonus. Keyboard: 1–9, left to right.</p>
+            <p class="boom-game-help" id="boom-game-help">Tap to pop the moles! Hit five in a row for a bonus.</p>
             <div class="boom-game-stats"><div>Score<strong data-game="score">0</strong></div><div>Time<strong data-game="time">30s</strong></div><div>Best<strong data-game="best">0</strong></div></div>
             <div class="boom-game-board" role="group" aria-label="Mole holes"></div>
             <p class="boom-game-status" role="status" aria-live="polite">Ready for a little fun?</p>
