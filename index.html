@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self' https://boomistudio.com https://www.boomistudio.com https://formsubmit.co https://zgnp-zngp.maillist-manage.com; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boom Innovation Studio</title>
     <meta name="description" content="Boom Innovation Studio creates polished 2D and 3D animation, motion graphics, commercials, and visual storytelling for ambitious brands.">
@@ -10,8 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://kit.fontawesome.com/3579b6ac8a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <style>
         html {
   scroll-behavior: smooth;
@@ -4985,6 +4986,7 @@ body.night-mode .process-steps .step-icon {
     <link rel="stylesheet" href="boom-retouch.css">
     <link rel="stylesheet" href="mini-game.css">
     <script src="mini-game.js" defer></script>
+    <script src="formsubmit.js" defer></script>
 </head>
 <body>
     <nav class="navbar">
@@ -5557,8 +5559,11 @@ body.night-mode .process-steps .step-icon {
                     <form action="https://formsubmit.co/info@boomistudio.com" method="POST">
                         <input type="hidden" name="_cc" value="elvismukuru23@gmail.com,nanjwanlongji@gmail.com">
                         <input type="hidden" name="_subject" value="New Contact Form Submission - Boom Innovation Studio">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" value="https://boomistudio.com/contact-submission.html">
+                        <input type="hidden" name="_captcha" value="true">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                        <input type="hidden" name="_next" value="https://www.boomistudio.com/contact-submission.html">
+                        <input type="hidden" name="_url" value="https://www.boomistudio.com/">
+                        <input type="hidden" name="_template" value="table">
                         
                         <div class="form-group">
                             <label for="contact-name">Your Name *</label>
@@ -5892,8 +5897,11 @@ body.night-mode .process-steps .step-icon {
             <form action="https://formsubmit.co/info@boomistudio.com" method="POST" class="quote-form">
                 <input type="hidden" name="_cc" value="elvismukuru23@gmail.com,nanjwanlongji@gmail.com">
                 <input type="hidden" name="_subject" value="New Quote Request - Boom Innovation Studio">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://boomistudio.com/quote-submission.html">
+                <input type="hidden" name="_captcha" value="true">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                <input type="hidden" name="_next" value="https://www.boomistudio.com/quote-submission.html">
+                <input type="hidden" name="_url" value="https://www.boomistudio.com/">
+                <input type="hidden" name="_template" value="table">
 
 
                 <div class="form-grid">
@@ -6364,37 +6372,6 @@ document.addEventListener('keydown', e => {
     }
 });
 
-// Contact form submission feedback
-document.querySelectorAll('form').forEach(form => {
-    form.addEventListener('submit', function(e) {
-        const submitBtn = this.querySelector('.cta-button');
-        if (submitBtn) {
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            
-            // Reset after 8 seconds (safety measure in case form fails)
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 8000);
-        }
-    });
-});
-
-// Handling Unauthorised After-Submission Access
-document.querySelectorAll('form').forEach(form => {
-    form.addEventListener('submit', function(e) {
-        // For FormSubmit.co forms
-        if (this.action.includes('formsubmit.co')) {
-            // Set session flag
-            const formType = this.classList.contains('quote-form') ? 'quote' : 'contact';
-            sessionStorage.setItem('formSubmitted', 'true');
-            sessionStorage.setItem('formType', formType);
-        }
-    });
-});
-
 // Gallery Functionality
 const galleryItems = document.querySelectorAll('.gallery-item');
 const galleryModal = document.getElementById('gallery-modal');
@@ -6602,6 +6579,7 @@ document.getElementById('zcampaignOptinForm').addEventListener('submit', functio
     if (!iframe) {
         iframe = document.createElement('iframe');
         iframe.id = 'zoho-iframe';
+        iframe.name = 'zoho-iframe';
         iframe.style.display = 'none';
         document.body.appendChild(iframe);
     }
@@ -6635,7 +6613,7 @@ document.getElementById('zcampaignOptinForm').addEventListener('submit', functio
         try {
             const doc = iframe.contentWindow.document;
             if (doc && doc.body) {
-                const bodyText = doc.body.innerHTML.toLowerCase();
+                const bodyText = doc.body.textContent.toLowerCase();
                 if (bodyText.includes('thank you') || bodyText.includes('success')) {
                     showFeedback('You’ve been added to the mailing list! 🎉', 'success');
                     clearInterval(checkInterval);
@@ -6648,7 +6626,7 @@ document.getElementById('zcampaignOptinForm').addEventListener('submit', functio
 
         attempts++;
         if (attempts > 30) { // Timeout after ~15 seconds
-            showFeedback('Subscription successful! (If not, check your email.)', 'success'); // Optimistic fallback
+            showFeedback('Please check your inbox to confirm your subscription. Delivery could not be verified here.', 'notice');
             clearInterval(checkInterval);
         }
     }, 500);
@@ -6761,7 +6739,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- Hero 3D model: Google <model-viewer> (pinned version) -->
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" integrity="sha384-sr9b4Ux0WhAUGclJ0ym0FSY2zSOMmNSn0bP/SA0e6bNCrpn/5W3QL8mm+LdlQMKw" crossorigin="anonymous"></script>
 <script>
 (function () {
     // Which model shows in which mode (paths are relative to index.html)

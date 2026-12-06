@@ -2,66 +2,17 @@
 <html lang="en">
 <head>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Method 1: Check referrer
-    const referrer = document.referrer;
-    const allowedOrigins = ['https://boomistudio.com', 'https://www.boomistudio.com'];
-    
-    // Method 2: Check session storage
-    const isFormSubmitted = sessionStorage.getItem('formSubmitted');
-    
-    // Get current page type
-    const isContactPage = window.location.pathname.includes('contact');
-    const isQuotePage = window.location.pathname.includes('quote');
-    const formType = isContactPage ? 'contact' : 'quote';
-    
-    let isValidAccess = false;
-    
-    // Check if coming from allowed origin
-    if (allowedOrigins.some(origin => referrer.startsWith(origin))) {
-        isValidAccess = true;
-    }
-    
-    // OR check session storage
-    if (isFormSubmitted === 'true') {
-        const storedFormType = sessionStorage.getItem('formType');
-        if (storedFormType === formType) {
-            isValidAccess = true;
-            // Clear after successful validation
-            sessionStorage.removeItem('formSubmitted');
-            sessionStorage.removeItem('formType');
-        }
-    }
-    
-    // If no valid access method found, redirect
-    if (!isValidAccess) {
-        // Optional: Show a brief message
-        document.body.innerHTML = `
-            <div style="display: flex; justify-content: center; align-items: center; height: 100vh; text-align: center; padding: 20px;">
-                <div>
-                    <h2 style="color: var(--primary); margin-bottom: 20px;">Invalid Access</h2>
-                    <p>This page can only be accessed after form submission.</p>
-                    <p>Redirecting to homepage...</p>
-                </div>
-            </div>
-        `;
-        
-        setTimeout(() => {
-            window.location.href = 'https://boomistudio.com';
-        }, 3000);
-    }
-});
-</script>
+<meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thank You | Boom Innovation Studio</title>
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <style>
         :root {
             --primary: #6C63FF;

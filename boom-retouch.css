@@ -95,3 +95,17 @@ body.night-mode .gallery-item:hover {
     font-size: 1rem;
     line-height: 1.6;
 }
+
+/* Let partner logos sit directly on the section background in either theme. */
+.partners .partner-card,
+.partners .partner-card:hover,
+body.night-mode .partners .partner-card,
+body.night-mode .partners .partner-card:hover {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.partners .partner-card::after {
+    display: none;
+}
