@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const publicFiles = [
     'index.html', 'contact-submission.html', 'quote-submission.html',
-    'boom-retouch.css', 'mini-game.css', 'mini-game.js', 'formsubmit.js', 'CNAME'
+    'boom-retouch.css', 'mini-game.css', 'mini-game.js', 'enquiry-forms.js', 'CNAME'
 ];
 const assetExtensions = {
     images: new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg', '.ico']),

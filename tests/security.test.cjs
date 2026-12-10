@@ -10,28 +10,36 @@ const { stageSite, publicFiles } = require('../scripts/stage-site.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
-test('form-provider abuse protection remains enabled on both forms', () => {
-    const forms = [...read('index.html').matchAll(/<form\b[^>]*action="https:\/\/formsubmit\.co\/[^\"]+"[^>]*>([\s\S]*?)<\/form>/g)];
+test('both SilentForms enquiries have a key, off-screen honeypot and separate redirects', () => {
+    const html = read('index.html');
+    const forms = [...html.matchAll(/<form\b[^>]*action="https:\/\/silentforms\.com\/api\/submit"[^>]*>([\s\S]*?)<\/form>/g)];
     assert.equal(forms.length, 2);
-    // Browsers may check redirect destinations as well as the initial form URL.
-    const policy = read('index.html').match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
-    for (const [, destination] of read('index.html').matchAll(/name="_next" value="([^"]+)"/g)) {
-        assert.ok(policy.includes(new URL(destination).origin));
-    }
-    for (const [, content] of forms) {
-        assert.match(content, /name="_captcha" value="true"/);
-        assert.match(content, /name="_honey"[^>]*tabindex="-1"[^>]*style="display:none"/);
-        assert.doesNotMatch(content, /name="_captcha" value="false"/);
-        assert.match(content, /name="_url" value="https:\/\/www\.boomistudio\.com\/"/);
-        assert.match(content, /name="_template" value="table"/);
+    const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+    assert.ok(policy.includes('https://silentforms.com'));
+    assert.ok(!policy.includes('https://formsubmit.co'));
+    const redirects = new Set();
+    const keys = new Set();
+    for (const [form, content] of forms) {
+        assert.match(form, /method="POST"/);
+        const key = content.match(/name="accessKey" value="([a-f0-9]{64})"/);
+        assert.ok(key, 'A real public form key is required');
+        keys.add(key[1]);
+        assert.match(content, /left:-9999px/);
+        assert.match(content, /name="sf_extra"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
+        assert.doesNotMatch(content, /name="_(?:captcha|template|url|cc)"/);
         assert.match(content, /name="email"[^>]*required/);
-        const destination = content.match(/name="_next" value="([^"]+)"/)[1];
+        assert.match(content, /name="_subject" value="New (?:Contact Form Submission|Quote Request) - Boom Innovation Studio"/);
+        const destination = content.match(/name="redirect" value="([^"]+)"/)[1];
+        assert.ok(policy.includes(new URL(destination).origin));
         assert.equal(new URL(destination).hostname, read('CNAME').trim());
         assert.ok(fs.existsSync(path.join(root, new URL(destination).pathname)));
+        redirects.add(destination);
     }
+    assert.equal(keys.size, 1);
+    assert.equal(redirects.size, 2);
 });
 
-test('FormSubmit keeps native POST, prevents duplicate clicks and recovers on Back or failed navigation', () => {
+test('SilentForms keeps native POST, prevents duplicate clicks and recovers on Back or failed navigation', () => {
     const windowEvents = {};
     const timers = new Map();
     let nextTimer = 0;
@@ -44,7 +52,7 @@ test('FormSubmit keeps native POST, prevents duplicate clicks and recovers on Ba
         setAttribute: (key, value) => { attributes[key] = value; },
         removeAttribute: key => { delete attributes[key]; }
     };
-    vm.runInNewContext(read('formsubmit.js'), {
+    vm.runInNewContext(read('enquiry-forms.js'), {
         document: { querySelectorAll: () => [form] },
         window: { addEventListener: (name, callback) => { windowEvents[name] = callback; } },
         setTimeout: callback => { timers.set(++nextTimer, callback); return nextTimer; },
@@ -138,7 +146,7 @@ test('deployment actions use immutable commits and never upload the repository r
 });
 
 test('all local scripts and inline classic scripts parse', () => {
-    for (const name of ['mini-game.js', 'formsubmit.js']) new vm.Script(read(name), { filename: name });
+    for (const name of ['mini-game.js', 'enquiry-forms.js']) new vm.Script(read(name), { filename: name });
     for (const name of ['index.html', 'contact-submission.html', 'quote-submission.html']) {
         for (const [, attrs, source] of read(name).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
             if (!/\bsrc=|type="module"/.test(attrs)) new vm.Script(source, { filename: name });

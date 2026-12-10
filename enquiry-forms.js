@@ -1,7 +1,7 @@
 (() => {
     'use strict';
-    // Preserve native POST navigation so FormSubmit can run its CAPTCHA and
-    // email activation flow. No fetch, storage, or client-side success claims.
+    // Preserve native POST navigation and provider success/error redirects.
+    // No fetch, storage, or client-side success claims.
     const pending = new Map();
     function restore(form) {
         const state = pending.get(form);
@@ -13,7 +13,7 @@
         pending.delete(form);
     }
 
-    document.querySelectorAll('form[action="https://formsubmit.co/info@boomistudio.com"]').forEach(form => {
+    document.querySelectorAll('form[action="https://silentforms.com/api/submit"]').forEach(form => {
         form.addEventListener('submit', event => {
             if (event.defaultPrevented) return;
             if (pending.has(form)) {
@@ -24,7 +24,7 @@
             if (!button) return;
             const state = { button, label: button.textContent };
             pending.set(form, state);
-            button.textContent = 'Continuing to verification…';
+            button.textContent = 'Sending…';
             button.disabled = true;
             form.setAttribute('aria-busy', 'true');
             // Recover if navigation fails; leave all entered fields intact.

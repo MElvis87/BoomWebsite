@@ -6,8 +6,9 @@ submissions were sent. Changes need deployment before they protect the live site
 
 ## Changes
 
-- Enabled FormSubmit CAPTCHA on both enquiry forms and added the provider's
-  honeypot field. This adds a provider-hosted verification step when required.
+- Migrated both enquiry forms to SilentForms with its off-screen honeypot.
+  Provider-side filtering applies; CAPTCHA requires separate provider settings
+  and a matching widget, and is not enabled by the old FormSubmit flag.
 - Deployment stages an explicit list of public pages, scripts, styles and media.
   The backup `index - Copy.html`, tests, documentation, dotfiles and future private
   repository files are excluded. Symlinked assets are rejected.
@@ -37,14 +38,12 @@ submissions were sent. Changes need deployment before they protect the live site
   Permissions-Policy (for example disabling camera, microphone and geolocation).
   `frame-ancestors` and X-Frame-Options cannot be enforced with HTML meta tags.
   No ineffective `_headers` file was added to this GitHub Pages deployment.
-- FormSubmit and Zoho must enforce spam limits, verification, validation and
-  email-delivery safeguards server-side. Attackers can bypass or replace client
-  HTML fields, including `_captcha`, `_cc` and honeypots. The browser changes do
-  not make public endpoints private or provide server-side rate limiting.
-- Public FormSubmit recipient and CC addresses remain visible to preserve
-  delivery behavior. Configure private recipients and domain restrictions in a
-  provider dashboard or a server-side form endpoint if supported. Never add SMTP
-  passwords, provider API secrets or CAPTCHA secret keys to this repository.
+- SilentForms and Zoho must enforce spam limits, verification, validation and
+  email-delivery safeguards server-side. Client fields can be bypassed.
+  The browser changes do not make endpoints private or implement rate limiting.
+- The SilentForms form key is public by design; it is not a private API token.
+  Configure allowed domains and confirmed extra recipients in its dashboard.
+  Never add SMTP passwords, private API tokens or CAPTCHA secrets to source.
 - The dynamic Zoho script still has page privileges and is not integrity pinned.
   SRI on model-viewer covers its entry file, not dynamically fetched dependencies.
   A future strict CSP should use external scripts or hashes, test the integrations,
@@ -74,29 +73,36 @@ thank-you navigation, policy placement, integrity attributes, deployment exclusi
 immutable action references and script syntax.
 Run `node scripts/stage-site.cjs` in a clean checkout to produce `.site`.
 
-## FormSubmit setup and delivery check
+## SilentForms setup and delivery check
 
-Both enquiry forms POST to `https://formsubmit.co/info@boomistudio.com`, preserving
-the existing two CC recipients. Each has a distinct email subject, an `email`
-field for replies, CAPTCHA, a honeypot, a table-format email template, an explicit
-`_url` source and a canonical `https://www.boomistudio.com/` thank-you destination.
-The site uses native form navigation so provider verification can finish normally.
-Client feedback prevents accidental duplicate submissions and resets on Back or
-after a failed navigation. No client script claims confirmed email delivery.
+Both enquiries POST to `https://silentforms.com/api/submit` with the supplied
+public form key. They retain separate `_subject` settings and canonical `redirect`
+URLs for the contact and quote thank-you pages. The visitor's `email` field sets
+Reply-To. Both use an off-screen `sf_extra` honeypot. FormSubmit-only fields were
+removed. The privacy notice and CSP form destination list were updated.
 
-After deploying:
+The independent `enquiry-forms.js` script keeps native POST navigation, prevents
+accidental double submissions and restores controls on Back or failed navigation.
+No client script claims confirmed email delivery.
 
-1. Open the HTTPS website and submit a clearly labeled test through each form.
-2. Complete FormSubmit's CAPTCHA. If an activation email arrives at
-   `info@boomistudio.com`, follow its confirmation link. Check Spam/Junk as well.
-3. After activation, repeat each test and verify receipt in the main inbox and
-   both CC inboxes, correct subject and fields, and Reply-To addressing.
-4. Confirm the contact and quote forms reach their respective thank-you pages.
-5. If activation email never arrives, verify that `info@boomistudio.com` accepts
-   ordinary incoming mail before contacting FormSubmit support.
+Before testing live:
 
-No live enquiry or activation email was sent as part of these local checks.
+1. Confirm the key belongs to `info@boomistudio.com` and notifications are enabled.
+2. Add `elvismukuru23@gmail.com` and `nanjwanlongji@gmail.com` as extra recipients
+   in SilentForms and have each confirm. HTML CC fields alone cannot enable them.
+3. If domain restriction is enabled, allow `boomistudio.com` and
+   `www.boomistudio.com` as required by the dashboard.
+4. Leave the dashboard's redirect override unset: both forms share a key but
+   provide distinct redirect URLs in HTML.
+5. Deploy the changes and submit one clearly labelled test through each form.
+   Verify received fields, subject, Reply-To, main and extra inbox delivery,
+   and the correct thank-you page. Check the provider's Spam view if needed.
+6. If CAPTCHA is enabled in the dashboard, integrate its corresponding widget
+   and server-side settings before going live. This migration adds no widget.
 
-References: [FormSubmit protection fields](https://formsubmit.co/documentation),
+Local checks do not send submissions or verify the key's recipient or inbox
+receipt. No live test emails were sent during this migration.
+
+References: [SilentForms setup](https://silentforms.com/docs),
 [CSP form destinations](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action),
 [CSP framing restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors).
