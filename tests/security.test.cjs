@@ -39,6 +39,12 @@ test('both SilentForms enquiries have a key, off-screen honeypot and separate re
     assert.equal(redirects.size, 2);
 });
 
+test('contact topic cannot override the provider notification subject', () => {
+    const html = read('index.html');
+    assert.match(html, /id="contact-subject" name="enquiry_subject"/);
+    assert.doesNotMatch(html, /id="contact-subject" name="subject"/);
+});
+
 test('SilentForms keeps native POST, prevents duplicate clicks and recovers on Back or failed navigation', () => {
     const windowEvents = {};
     const timers = new Map();
