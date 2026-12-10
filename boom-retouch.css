@@ -215,3 +215,32 @@ body.night-mode .partners .partner-card:hover {
 @media (prefers-reduced-motion: reduce) {
     .theme-toggle .toggle-ball { transition: none; }
 }
+
+@media (max-width: 768px) {
+    .navbar .nav-links {
+        position: absolute;
+        height: auto;
+        max-height: calc(100dvh - 110px - env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        justify-content: flex-start;
+        gap: 2px;
+        margin: 0;
+        padding: 8px;
+    }
+
+    .navbar .nav-links li { margin: 0; }
+
+    .navbar .nav-links a {
+        min-height: 44px;
+        padding: 8px 12px;
+        line-height: 1.4;
+    }
+
+    .navbar .nav-links li:last-child {
+        margin-top: 6px !important;
+        padding-top: 8px !important;
+    }
+
+    .navbar .nav-links li:last-child a { padding: 10px 12px; }
+}
