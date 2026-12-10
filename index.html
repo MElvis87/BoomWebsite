@@ -5010,13 +5010,13 @@ body.night-mode .process-steps .step-icon {
     
     <!-- Night Mode Toggle -->
     <div class="theme-toggle">
-        <input type="checkbox" id="theme-toggle-checkbox">
-        <label for="theme-toggle-checkbox" class="toggle-slider">
-            <div class="toggle-icons">
+        <input type="checkbox" id="theme-toggle-checkbox" role="switch" aria-label="Dark mode">
+        <label for="theme-toggle-checkbox" class="toggle-slider" title="Toggle dark mode">
+            <span class="toggle-icons" aria-hidden="true">
                 <i class="fas fa-sun"></i>
                 <i class="fas fa-moon"></i>
-            </div>
-            <span class="toggle-ball"></span>
+            </span>
+            <span class="toggle-ball" aria-hidden="true"></span>
         </label>
     </div>
     
@@ -5975,7 +5975,8 @@ const themeToggle = document.getElementById('theme-toggle-checkbox');
 const body = document.body;
 
 // Check for saved theme or default to light
-const savedTheme = localStorage.getItem('theme') || 'light';
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (_) { /* Storage is optional. */ }
 if (savedTheme === 'dark') {
     body.classList.add('night-mode');
     themeToggle.checked = true;
@@ -5983,13 +5984,8 @@ if (savedTheme === 'dark') {
 
 // Toggle theme
 themeToggle.addEventListener('change', function() {
-    if (this.checked) {
-        body.classList.add('night-mode');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        body.classList.remove('night-mode');
-        localStorage.setItem('theme', 'light');
-    }
+    body.classList.toggle('night-mode', this.checked);
+    try { localStorage.setItem('theme', this.checked ? 'dark' : 'light'); } catch (_) { /* Keep the switch usable in private browsing. */ }
 });
 
     // Navbar scroll effect
