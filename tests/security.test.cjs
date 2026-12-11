@@ -100,6 +100,7 @@ test('public pages set early baseline policy and pin versioned CDN resources', (
         const resources = html.match(/<(?:link|script)\b[^>]*(?:cdnjs\.cloudflare\.com|ajax\.googleapis\.com)[^>]*>/g) || [];
         assert.ok(resources.length);
         for (const resource of resources) {
+            if (/rel="preconnect"/.test(resource)) continue; // Connection hints contain no executable resource.
             assert.match(resource, /integrity="sha384-[A-Za-z0-9+/]{64}"/);
             assert.match(resource, /crossorigin="anonymous"/);
         }

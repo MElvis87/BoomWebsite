@@ -11,6 +11,8 @@
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <style>
@@ -4992,10 +4994,10 @@ body.night-mode .process-steps .step-icon {
     <nav class="navbar">
     <div class="logo">
     <!-- Light mode logo (shown by default) -->
-    <img src="images/blogo.PNG" alt="Boom logo" class="logo-image logo-light" width="490" height="167">
+    <img src="images/blogo.PNG" alt="Boom logo" class="logo-image logo-light" width="490" height="167" decoding="async">
 
     <!-- Dark mode logo (hidden by default) -->
-    <img src="images/blogo-dark.png" alt="Boom logo" class="logo-image logo-dark" width="490" height="167">
+    <img src="images/blogo-dark.png" alt="Boom logo" class="logo-image logo-dark" width="490" height="167" decoding="async">
 </div>
     <ul class="nav-links">
         <li><a href="#home">Home</a></li>
@@ -5425,7 +5427,7 @@ body.night-mode .process-steps .step-icon {
         <div class="gallery-grid">
             <!-- Gallery Item 1 -->
             <div class="gallery-item" data-gallery="1">
-                <img src="images/team.jpg" alt="Creative Process" class="gallery-image">
+                <img src="images/team.jpg" alt="Creative Process" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="0">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5437,7 +5439,7 @@ body.night-mode .process-steps .step-icon {
 
             <!-- Gallery Item 2 -->
             <div class="gallery-item" data-gallery="2">
-                <img src="images/team.jpg" alt="3D Modeling" class="gallery-image">
+                <img src="images/team.jpg" alt="3D Modeling" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="1">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5449,7 +5451,7 @@ body.night-mode .process-steps .step-icon {
 
             <!-- Gallery Item 3 -->
             <div class="gallery-item" data-gallery="3">
-                <img src="images/team.jpg" alt="Animation Studio" class="gallery-image">
+                <img src="images/team.jpg" alt="Animation Studio" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="2">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5461,7 +5463,7 @@ body.night-mode .process-steps .step-icon {
 
             <!-- Gallery Item 4 -->
             <div class="gallery-item" data-gallery="4">
-                <img src="images/team.jpg" alt="Team Collaboration" class="gallery-image">
+                <img src="images/team.jpg" alt="Team Collaboration" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="3">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5473,7 +5475,7 @@ body.night-mode .process-steps .step-icon {
 
             <!-- Gallery Item 5 -->
             <div class="gallery-item" data-gallery="5">
-                <img src="images/team.jpg" alt="Rendering Process" class="gallery-image">
+                <img src="images/team.jpg" alt="Rendering Process" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="4">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5485,7 +5487,7 @@ body.night-mode .process-steps .step-icon {
 
             <!-- Gallery Item 6 -->
             <div class="gallery-item" data-gallery="6">
-                <img src="images/team.jpg" alt="Project Showcase" class="gallery-image">
+                <img src="images/team.jpg" alt="Project Showcase" class="gallery-image" loading="lazy" decoding="async">
                 <button class="gallery-view-btn" data-index="5">
                     <i class="fas fa-expand-alt"></i>
                 </button>
@@ -5508,7 +5510,7 @@ body.night-mode .process-steps .step-icon {
         <i class="fas fa-chevron-right"></i>
     </button>
     <div class="gallery-modal-content">
-        <img src="" alt="" class="gallery-modal-img">
+        <img alt="" class="gallery-modal-img" decoding="async">
         <div class="gallery-modal-caption"></div>
     </div>
 </div>
@@ -5982,24 +5984,20 @@ themeToggle.addEventListener('change', function() {
     try { localStorage.setItem('theme', this.checked ? 'dark' : 'light'); } catch (_) { /* Keep the switch usable in private browsing. */ }
 });
 
-    // Navbar scroll effect
+    // Cache elements and coalesce repeated scroll events into one frame.
+    const navbarElement = document.querySelector('.navbar');
+    const topButtonElement = document.querySelector('.scroll-to-top');
+    let navbarFrame = null;
+    function updateNavbarState() {
+        navbarFrame = null;
+        navbarElement.classList.toggle('scrolled', window.scrollY > 50);
+        topButtonElement.classList.toggle('active', window.scrollY > 300);
+    }
     window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
-        const scrollToTopBtn = document.querySelector('.scroll-to-top');
-
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Show/hide scroll to top button
-        if (window.scrollY > 300) {
-            scrollToTopBtn.classList.add('active');
-        } else {
-            scrollToTopBtn.classList.remove('active');
-        }
-    });
+        if (navbarFrame === null) navbarFrame = requestAnimationFrame(updateNavbarState);
+    }, { passive: true });
+    window.addEventListener('pageshow', updateNavbarState);
+    updateNavbarState();
 
     // Mobile menu toggle
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
@@ -6101,64 +6099,6 @@ window.addEventListener('click', function(e) {
             });
         });
     });
-
-    // Scroll-driven animations
-    function isElementInViewport(el) {
-        const rect = el.getBoundingClientRect();
-        return (
-            rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
-            rect.bottom >= 0
-        );
-    }
-
-    function handleScrollAnimation() {
-        const steps = document.querySelectorAll('.step');
-        const videoItems = document.querySelectorAll('.video-item');
-        const blogCards = document.querySelectorAll('.blog-card');
-        const aboutText = document.querySelector('.about-text');
-        const aboutImage = document.querySelector('.about-image');
-        const contactInfo = document.querySelector('.contact-info');
-        const contactForm = document.querySelector('.contact-form');
-
-        steps.forEach(step => {
-            if (isElementInViewport(step)) {
-                step.classList.add('visible');
-            }
-        });
-
-        videoItems.forEach(item => {
-            if (isElementInViewport(item)) {
-                item.classList.add('visible');
-            }
-        });
-
-        blogCards.forEach(card => {
-            if (isElementInViewport(card)) {
-                card.classList.add('visible');
-            }
-        });
-
-        if (aboutText && isElementInViewport(aboutText)) {
-            aboutText.classList.add('visible');
-        }
-
-        if (aboutImage && isElementInViewport(aboutImage)) {
-            aboutImage.classList.add('visible');
-        }
-
-        if (contactInfo && isElementInViewport(contactInfo)) {
-            contactInfo.classList.add('visible');
-        }
-
-        if (contactForm && isElementInViewport(contactForm)) {
-            contactForm.classList.add('visible');
-        }
-    }
-
-    // Initial check on page load
-    window.addEventListener('load', handleScrollAnimation);
-    // Check on scroll
-    window.addEventListener('scroll', handleScrollAnimation);
 
     // Ripple effect for buttons
     document.addEventListener('click', function(e) {
@@ -6467,27 +6407,6 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// Add gallery items to scroll animation
-function handleGalleryAnimation() {
-    galleryItems.forEach(item => {
-        if (isElementInViewport(item)) {
-            item.classList.add('visible');
-        }
-    });
-}
-
-// Add to existing scroll event listener
-window.addEventListener('scroll', function() {
-    handleScrollAnimation();
-    handleGalleryAnimation(); // Add this line
-});
-
-// Also call on load
-window.addEventListener('load', function() {
-    handleScrollAnimation();
-    handleGalleryAnimation(); // Add this line
-});
-
 </script>
 
 <script>
@@ -6677,13 +6596,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         hoverItems.forEach(function(item) {
+            var hoverFrame = null;
+            var pointerX = 0;
+            var pointerY = 0;
             item.addEventListener('pointermove', function(event) {
-                const rect = item.getBoundingClientRect();
-                item.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
-                item.style.setProperty('--my', (event.clientY - rect.top) + 'px');
-            });
+                pointerX = event.clientX;
+                pointerY = event.clientY;
+                if (hoverFrame !== null) return;
+                hoverFrame = requestAnimationFrame(function() {
+                    hoverFrame = null;
+                    const rect = item.getBoundingClientRect();
+                    item.style.setProperty('--mx', (pointerX - rect.left) + 'px');
+                    item.style.setProperty('--my', (pointerY - rect.top) + 'px');
+                });
+            }, { passive: true });
 
             item.addEventListener('pointerleave', function() {
+                if (hoverFrame !== null) cancelAnimationFrame(hoverFrame);
+                hoverFrame = null;
                 item.style.removeProperty('--mx');
                 item.style.removeProperty('--my');
             });
@@ -6805,7 +6735,17 @@ document.addEventListener('DOMContentLoaded', function() {
             firstLoad = false;
             // Warm the cache with the other model so the day/night swap is instant
             var other = MODELS[isNight() ? 'day' : 'night'];
-            setTimeout(function () { fetch(other).catch(function () {}); }, 1500);
+            var connection = navigator.connection;
+            if (!connection || (!connection.saveData && !/^(slow-)?2g$/.test(connection.effectiveType))) {
+                var warmModelCache = function () {
+                    if (!document.hidden) fetch(other, { priority: 'low' }).catch(function () {});
+                };
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(warmModelCache, { timeout: 5000 });
+                } else {
+                    setTimeout(warmModelCache, 3000);
+                }
+            }
         }
     });
 
