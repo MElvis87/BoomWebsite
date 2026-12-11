@@ -15,11 +15,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
     <style>
         :root {
-            --primary: #6C63FF;
+            --primary: #dc2626;
             --secondary: #dc2626;
-            --accent: #36D1DC;
-            --dark: #2A2D43;
-            --light: #F8F9FA;
+            --accent: #dc2626;
+            --dark: #2e2e2e;
+            --light: #f8f9fa;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             --toon-shadow: 0 5px 0 rgba(0, 0, 0, 0.8);
             --border-radius: 20px;
@@ -115,7 +115,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 30px;
-            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
             position: relative;
         }
 
@@ -331,7 +331,7 @@
 
         .shape {
             position: absolute;
-            background: rgba(108, 99, 255, 0.05);
+            background: rgba(220, 38, 38, 0.05);
             border-radius: 50%;
         }
 
@@ -470,7 +470,7 @@
             inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: linear-gradient(120deg, #b9b3ff, #ff9fb8, #8eeaf2, #a79dff, #ffb3b3, #b9b3ff);
+            background: linear-gradient(120deg, #ffb3b3, #ff9f9f, #ff9696, #ff9d9d, #ffb3b3, #ffb3b3);
             background-size: 400% 400%;
             animation: boomGradientShift 10s ease-in-out infinite;
         }
@@ -658,7 +658,7 @@
         // Add some random confetti on load
         function createConfetti() {
             const confettiCount = 20;
-            const colors = ['#6C63FF', '#dc2626', '#36D1DC'];
+            const colors = ['#dc2626', '#dc2626', '#dc2626'];
             
             for (let i = 0; i < confettiCount; i++) {
                 const confetti = document.createElement('div');

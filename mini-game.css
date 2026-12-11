@@ -78,7 +78,7 @@ body .scroll-to-top {
 }
 .boom-game-mole::after {
     content: ''; position: absolute; left: 34%; top: 53%; width: 32%; height: 23%;
-    border-radius: 50%; background: var(--secondary);
+    border-radius: 50%; background: #fff;
 }
 .boom-game-hole.is-up .boom-game-mole { transform: translateY(0); }
 .boom-game-hole.is-hit .boom-game-mole { background: var(--accent); transform: translateY(25%) rotate(-12deg); }

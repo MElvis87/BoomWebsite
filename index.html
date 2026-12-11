@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boom Innovation Studio</title>
     <meta name="description" content="Boom Innovation Studio creates polished 2D and 3D animation, motion graphics, commercials, and visual storytelling for ambitious brands.">
-    <meta name="theme-color" content="#111827">
+    <meta name="theme-color" content="#181818">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +18,11 @@
   scroll-behavior: smooth;
   }
         :root {
-            --primary: #6C63FF;
+            --primary: #dc2626;
             --secondary: #dc2626;
-            --accent: #36D1DC;
-            --dark: #2A2D43;
-            --light: #F8F9FA;
+            --accent: #dc2626;
+            --dark: #2e2e2e;
+            --light: #f8f9fa;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             --toon-shadow: 0 5px 0 rgba(0, 0, 0, 0.8);
             --border-radius: 20px;
@@ -77,10 +77,10 @@
 
         /*LIGHT MODE BORDER START*/
 .navbar:not([data-theme="dark"]) {
-    border: 2px solid rgba(108, 117, 125, 0.15); /* Grey with 15% opacity */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 
-                0 0 0 1px rgba(108, 117, 125, 0.08),
-                0 0 8px rgba(108, 117, 125, 0.03);
+    border: 2px solid rgba(116, 116, 116, 0.15); /* Grey with 15% opacity */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(116, 116, 116, 0.08),
+                0 0 8px rgba(116, 116, 116, 0.03);
 }
 
 .navbar:not([data-theme="dark"]) {
@@ -89,16 +89,16 @@
 
 @keyframes pulseBorderLight {
     0%, 100% {
-        border-color: rgba(108, 117, 125, 0.15);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 
-                    0 0 0 1px rgba(108, 117, 125, 0.08),
-                    0 0 8px rgba(108, 117, 125, 0.03);
+        border-color: rgba(116, 116, 116, 0.15);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                    0 0 0 1px rgba(116, 116, 116, 0.08),
+                    0 0 8px rgba(116, 116, 116, 0.03);
     }
     50% {
-        border-color: rgba(108, 117, 125, 0.25);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 
-                    0 0 0 1px rgba(108, 117, 125, 0.12),
-                    0 0 10px rgba(108, 117, 125, 0.05);
+        border-color: rgba(116, 116, 116, 0.25);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                    0 0 0 1px rgba(116, 116, 116, 0.12),
+                    0 0 10px rgba(116, 116, 116, 0.05);
     }
 }
 /*LIGHT MODE BORDER CODE END*/
@@ -179,24 +179,24 @@
 
 /* Night Mode Theme Variables */
 body.night-mode {
-    --dark: #F8F9FA;
-    --light: #1A1D2E;
+    --dark: #f8f9fa;
+    --light: #1e1e1e;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    background-color: #12141F;
-    color: #E8EAF0;
+    background-color: #141414;
+    color: #e8eaf0;
 }
 
 /* Adjust sections for night mode */
 body.night-mode .navbar {
-    background: rgba(26, 29, 46, 0.95);
+    background: rgba(30, 30, 30, 0.95);
     color: white;
-    border: 1px solid rgba(54, 209, 220, 0.3); /* Light blue border */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 
-                0 0 0 1px rgba(54, 209, 220, 0.1); /* Inner glow effect */
+    border: 1px solid rgba(220, 38, 38, 0.3); /* Light blue border */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(220, 38, 38, 0.1); /* Inner glow effect */
 }
 
 body.night-mode .nav-links a {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .nav-links a:hover {
@@ -209,18 +209,18 @@ body.night-mode .blog-card,
 body.night-mode .contact-form,
 body.night-mode .modal-content,
 body.night-mode .team-modal-content {
-    background: #2A2D43;
-    color: #E8EAF0;
+    background: #2e2e2e;
+    color: #e8eaf0;
 }
 
 body.night-mode .modal-header {
-    background: #2A2D43; /* Dark background for night mode */
-    /* background: linear-gradient(135deg, #36D1DC, #6C63FF); */
+    background: #2e2e2e; /* Dark background for night mode */
+    /* background: linear-gradient(135deg, #dc2626, #dc2626); */
 }
 
 
 body.night-mode .section-title h2 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .step h3,
@@ -228,23 +228,23 @@ body.night-mode .video-info h3,
 body.night-mode .blog-content h3,
 body.night-mode .contact-info h3,
 body.night-mode .footer-column h3 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .step p,
 body.night-mode .video-info p,
 body.night-mode .blog-content p,
 body.night-mode .contact-detail p {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 body.night-mode footer {
-    background: #1A1D2E;
+    background: #1e1e1e;
 }
 
 /* Make blog card icons visible in night mode */
 body.night-mode .blog-image i {
-    color: #E8EAF0 !important;
+    color: #e8eaf0 !important;
     opacity: 1 !important;
     display: block !important;
 }
@@ -252,9 +252,9 @@ body.night-mode .blog-image i {
 
 /* Night mode contact form styling */
 body.night-mode .contact-form {
-    background: #2A2D43; /* Same as other night mode elements */
-    color: #E8EAF0;
-    border: 1px solid #3A3F5C; /* Subtle border */
+    background: #2e2e2e; /* Same as other night mode elements */
+    color: #e8eaf0;
+    border: 1px solid #dc2626; /* Subtle border */
     border-radius: var(--border-radius);
     padding: 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -262,26 +262,26 @@ body.night-mode .contact-form {
 
 body.night-mode .form-group input,
 body.night-mode .form-group textarea {
-    background: #1A1D2E; /* Darker background for inputs */
-    color: #E8EAF0;
-    border: 2px solid #3A3F5C;
+    background: #1e1e1e; /* Darker background for inputs */
+    color: #e8eaf0;
+    border: 2px solid #dc2626;
 }
 
 body.night-mode .form-group input:focus,
 body.night-mode .form-group textarea:focus {
     border-color: var(--primary);
-    background: #1A1D2E;
-    color: #E8EAF0;
+    background: #1e1e1e;
+    color: #e8eaf0;
 }
 
 body.night-mode .form-group input::placeholder,
 body.night-mode .form-group textarea::placeholder {
-    color: #8A8FB5; /* Lighter placeholder text */
+    color: #919191; /* Lighter placeholder text */
     opacity: 0.7;
 }
 
 body.night-mode .form-group label {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 /* Night mode hero background
@@ -299,21 +299,21 @@ body:not(.night-mode) .portfolio {
 
 /* Your existing night mode rule */
 body.night-mode .portfolio {
-    background: #1A1D2E;
+    background: #1e1e1e;
 }
 
 body.night-mode .video-item {
-    background: #2A2D43;
-    color: #E8EAF0;
-    border: 1px solid #3A3F5C;
+    background: #2e2e2e;
+    color: #e8eaf0;
+    border: 1px solid #dc2626;
 }
 
 body.night-mode .video-info h3 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .video-info p {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 /* Night mode video tags */
@@ -325,53 +325,53 @@ body.night-mode .video-tag {
 
 /* Night mode blog section */
 body.night-mode .blog {
-    background: #1A1D2E;
+    background: #1e1e1e;
 }
 
 body.night-mode .blog-card {
-    background: #2A2D43;
-    color: #E8EAF0;
-    border: 1px solid #3A3F5C;
+    background: #2e2e2e;
+    color: #e8eaf0;
+    border: 1px solid #dc2626;
 }
 
 body.night-mode .blog-content h3 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .blog-content p {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 body.night-mode .blog-meta {
-    color: #8A8FB5;
+    color: #919191;
 }
 
 /* Night mode blog modal */
 body.night-mode .blog-article {
-    background: #2A2D43;
-    color: #E8EAF0;
+    background: #2e2e2e;
+    color: #e8eaf0;
 }
 
 body.night-mode .blog-article-content {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .blog-article-content p {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 body.night-mode .blog-article-header {
-    background: #2A2D43; /* Or any color matching your night theme */
+    background: #2e2e2e; /* Or any color matching your night theme */
 }
 
 /* Night mode mobile navbar dropdown */
 body.night-mode .nav-links {
-    background: rgba(26, 29, 46, 0.98);
+    background: rgba(30, 30, 30, 0.98);
     backdrop-filter: blur(10px);
 }
 
 body.night-mode .nav-links a {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .nav-links a:hover {
@@ -404,22 +404,22 @@ body.night-mode .nav-links li:last-child a:focus {
 
 /* Night mode mobile menu close button (if you have one) */
 body.night-mode .mobile-menu-btn {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 /* Night mode - portfolio section title */
 body.night-mode .portfolio .section-title h2 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 /* Night mode - blog section title */
 body.night-mode .blog .section-title h2 {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 /* Night mode - adjust iframe borders if needed */
 body.night-mode .youtube-embed iframe {
-    border: 1px solid #3A3F5C;
+    border: 1px solid #dc2626;
 }
 
 /* Night mode - blog card hover effects */
@@ -436,21 +436,21 @@ body.night-mode .video-item:hover {
 
 /* Enhanced Night Mode Styling for Get Quote Form */
 body.night-mode .quote-form {
-    background: #2A2D43; /* Matches blog cards, video items */
-    border: 1px solid #3A3F5C; /* Subtle dark border */
+    background: #2e2e2e; /* Matches blog cards, video items */
+    border: 1px solid #dc2626; /* Subtle dark border */
     padding: 40px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); /* Deeper, softer shadow */
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .quote-form h3 {
-    color: #E8EAF0;
+    color: #e8eaf0;
     margin-bottom: 20px;
     font-weight: 600;
 }
 
 body.night-mode .quote-form .form-group label {
-    color: #E8EAF0;
+    color: #e8eaf0;
     font-weight: 500;
     margin-bottom: 8px;
 }
@@ -459,9 +459,9 @@ body.night-mode .quote-form input[type="text"],
 body.night-mode .quote-form input[type="email"],
 body.night-mode .quote-form select,
 body.night-mode .quote-form textarea {
-    background: #1A1D2E; /* Darker input background */
-    border: 2px solid #3A3F5C;
-    color: #E8EAF0;
+    background: #1e1e1e; /* Darker input background */
+    border: 2px solid #dc2626;
+    color: #e8eaf0;
     border-radius: var(--border-radius);
     padding: 12px 15px;
     font-family: 'Inter', sans-serif;
@@ -473,28 +473,28 @@ body.night-mode .quote-form textarea {
 body.night-mode .quote-form input:focus,
 body.night-mode .quote-form select:focus,
 body.night-mode .quote-form textarea:focus {
-    border-color: var(--primary); /* #6C63FF glow */
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
-    background: #1A1D2E;
+    border-color: var(--primary); /* #dc2626 glow */
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    background: #1e1e1e;
     outline: none;
 }
 
 body.night-mode .quote-form input::placeholder,
 body.night-mode .quote-form textarea::placeholder {
-    color: #8A8FB5;
+    color: #919191;
     opacity: 0.8;
 }
 
 /* Submit Button in Night Mode */
 body.night-mode .quote-form .cta-button {
-    background: var(--primary); /* #6C63FF */
+    background: var(--primary); /* #dc2626 */
     color: white;
     box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
     margin-top: 20px;
 }
 
 body.night-mode .quote-form .cta-button:hover {
-    background: var(--accent); /* #36D1DC for nice contrast on hover */
+    background: var(--accent); /* #dc2626 for nice contrast on hover */
     transform: translateY(-4px);
     box-shadow: 0 12px 0 rgba(0, 0, 0, 0.3);
 }
@@ -513,7 +513,7 @@ body.night-mode .ripple {
 /* Improved Light Mode Quote Form */
 body:not(.night-mode) .quote-form {
     background: white;
-    border: 1px solid rgba(108, 117, 125, 0.15);
+    border: 1px solid rgba(116, 116, 116, 0.15);
     box-shadow: var(--shadow);
 }
 
@@ -521,7 +521,7 @@ body:not(.night-mode) .quote-form input,
 body:not(.night-mode) .quote-form select,
 body:not(.night-mode) .quote-form textarea {
     background: white;
-    border: 2px solid rgba(108, 117, 125, 0.15);
+    border: 2px solid rgba(116, 116, 116, 0.15);
     box-shadow: var(--shadow);
 }
 
@@ -529,7 +529,7 @@ body:not(.night-mode) .quote-form input:focus,
 body:not(.night-mode) .quote-form select:focus,
 body:not(.night-mode) .quote-form textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
 
@@ -615,17 +615,17 @@ body:not(.night-mode) .quote-form textarea:focus {
                 padding: 12px 20px;
                 width: 95%;
             }
-            
+
             .nav-links li {
                 margin-left: 18px;
             }
-            
+
             .nav-links a {
                 font-size: 0.9rem;
                 white-space: nowrap;
                 font-weight: 500;
             }
-            
+
             .logo-image {
                 height: 35px;
             }
@@ -636,7 +636,7 @@ body:not(.night-mode) .quote-form textarea:focus {
             .nav-links li {
                 margin: 12px 0; /* Consistent spacing for mobile */
             }
-            
+
             .nav-links a {
                 font-size: 1.1rem; /* Comfortable size for touch */
                 padding: 8px 0;
@@ -976,13 +976,13 @@ body.night-mode .logo-dark {
             .process-steps {
                 gap: 20px;
             }
-            
+
             .step {
                 padding: 20px;
                 margin: 10px;
                 min-width: auto;
             }
-            
+
             .step-number {
                 width: 50px;
                 height: 50px;
@@ -991,17 +991,17 @@ body.night-mode .logo-dark {
                 right: -15px;
                 border-width: 3px;
             }
-            
+
             .step-icon {
                 font-size: 2.2rem;
                 margin-bottom: 15px;
             }
-            
+
             .step h3 {
                 font-size: 1.2rem;
                 margin-bottom: 10px;
             }
-            
+
             .step p {
                 font-size: 0.9rem;
                 line-height: 1.5;
@@ -1012,12 +1012,12 @@ body.night-mode .logo-dark {
             .process-steps {
                 gap: 15px;
             }
-            
+
                     .step {
                 min-width: 180px;
                 width: 85%;
             }
-                    
+
             .step-number {
                 width: 45px;
                 height: 45px;
@@ -1025,17 +1025,17 @@ body.night-mode .logo-dark {
                 top: -12px;
                 right: -12px;
             }
-            
+
             .step-icon {
                 font-size: 2rem;
                 margin-bottom: 12px;
             }
-            
+
             .step h3 {
                 font-size: 1.1rem;
                 margin-bottom: 8px;
             }
-            
+
             .step p {
                 font-size: 0.85rem;
                 line-height: 1.4;
@@ -1139,7 +1139,7 @@ body.night-mode .logo-dark {
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, rgba(108, 99, 255, 0.7), rgba(220, 38, 38, 0.7));
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.7), rgba(220, 38, 38, 0.7));
             opacity: 0;
             transition: opacity 0.3s ease;
             display: none;
@@ -1234,13 +1234,13 @@ body.night-mode .logo-dark {
                 flex-direction: column;
                 gap: 40px;
             }
-            
-            .about-text, 
+
+            .about-text,
             .about-image {
                 flex: none;
                 width: 100%;
             }
-            
+
             .team-image-placeholder {
                 height: 350px;
                 font-size: 1.3rem;
@@ -1251,12 +1251,12 @@ body.night-mode .logo-dark {
             .about-content {
                 gap: 30px;
             }
-            
+
             .team-image-placeholder {
                 height: 300px;
                 font-size: 1.2rem;
             }
-            
+
             .about-text p {
                 font-size: 1rem;
             }
@@ -1266,13 +1266,13 @@ body.night-mode .logo-dark {
             .about-content {
                 gap: 25px;
             }
-            
+
             .team-image-placeholder {
                 height: 250px;
                 font-size: 1.1rem;
                 padding: 20px;
             }
-            
+
             .section-title h2 {
                 font-size: 2rem;
             }
@@ -1311,8 +1311,8 @@ body.night-mode .logo-dark {
     .about-content {
         flex-direction: column;
     }
-    
-    .about-text, 
+
+    .about-text,
     .about-image {
         width: 100%;
     }
@@ -1491,14 +1491,14 @@ body.night-mode .logo-dark {
             .team-modal-content {
                 padding: 30px 20px;
             }
-            
+
  .team-member {
         flex-direction: column;
         align-items: center; /* Center all content */
         text-align: center;
         gap: 25px;
     }
-            
+
              .member-image {
         margin: 0 auto;
         width: 100%;
@@ -1506,7 +1506,7 @@ body.night-mode .logo-dark {
         justify-content: center;
         flex-shrink: 1; /* Allow shrinking */
     }
-    
+
     .member-placeholder {
         width: 140px;
         height: 140px;
@@ -1522,7 +1522,7 @@ body.night-mode .logo-dark {
         height: 120px;
         font-size: 2.5rem;
     }
-            
+
             .team-modal h2 {
                 font-size: 2rem;
                 margin-bottom: 30px;
@@ -1534,21 +1534,21 @@ body.night-mode .logo-dark {
                  width: 99%; /* Almost full width */
         padding: 20px 15px; /* Even more compact */
             }
-            
+
             .member-placeholder {
                 width: 100px;
                 height: 100px;
                 font-size: 2rem;
             }
-            
+
             .team-modal h2 {
                 font-size: 1.8rem;
             }
-            
+
             .member-info h3 {
                 font-size: 1.3rem;
             }
-            
+
             .member-role {
                 font-size: 1rem;
             }
@@ -1568,7 +1568,7 @@ body.night-mode .logo-dark {
 
 /* Night mode styling */
 body.night-mode .member-photo {
-    border: 4px solid #2A2D43;
+    border: 4px solid #2e2e2e;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -1646,7 +1646,7 @@ body.night-mode .member-photo {
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, rgba(108, 99, 255, 0.7), rgba(220, 38, 38, 0.7));
+            background: linear-gradient(45deg, rgba(220, 38, 38, 0.7), rgba(220, 38, 38, 0.7));
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -1693,7 +1693,7 @@ body.night-mode .member-photo {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(42, 45, 67, 0.94);
+    background: rgba(46, 46, 46, 0.94);
     backdrop-filter: blur(12px);
     align-items: center;
     justify-content: center;
@@ -1725,7 +1725,7 @@ body.night-mode .member-photo {
     background: white;
     border: none;
     border-radius: 50%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0,0.2);
     transition: all 0.3s ease;
     z-index: 5000;
 }
@@ -1750,12 +1750,12 @@ body.night-mode .member-photo {
     border-radius: var(--border-radius);
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0,0.35);
     animation: modalPop 0.45s ease-out;
 }
 
 .blog-article-header {
-    background: #2A2D43;
+    background: #2e2e2e;
     color: white;
     padding: 60px 50px 40px;
     text-align: center;
@@ -1845,7 +1845,7 @@ body.night-mode .member-photo {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    background: linear-gradient(to top, rgba(0, 0, 0,0.8), transparent);
     padding: 30px 20px 20px;
     transform: translateY(100%);
     transition: transform 0.4s ease;
@@ -2008,16 +2008,16 @@ body.night-mode .member-photo {
 
 /* Night Mode Gallery */
 body.night-mode .gallery {
-    background: #1A1D2E;
+    background: #1e1e1e;
 }
 
 body.night-mode .gallery-item {
-    background: #2A2D43;
-    border: 1px solid #3A3F5C;
+    background: #2e2e2e;
+    border: 1px solid #dc2626;
 }
 
 body.night-mode .gallery-overlay {
-    background: linear-gradient(to top, rgba(26, 29, 46, 0.9), transparent);
+    background: linear-gradient(to top, rgba(30, 30, 30, 0.9), transparent);
 }
 
 /* Legal Modal Popups */
@@ -2025,7 +2025,7 @@ body.night-mode .gallery-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(42, 45, 67, 0.94);
+    background: rgba(46, 46, 46, 0.94);
     backdrop-filter: blur(12px);
     align-items: center;
     justify-content: center;
@@ -2080,7 +2080,7 @@ body.night-mode .gallery-overlay {
     border-radius: var(--border-radius);
     max-height: 80vh;
     overflow-y: auto;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0,0.35);
     animation: modalPop 0.45s ease-out;
 }
 
@@ -2128,16 +2128,16 @@ body.night-mode .gallery-overlay {
 
 /* Night Mode */
 body.night-mode .legal-modal-content {
-    background: #2A2D43;
-    color: #E8EAF0;
+    background: #2e2e2e;
+    color: #e8eaf0;
 }
 
 body.night-mode .legal-modal-body {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode .legal-modal-body p {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 body.night-mode .legal-modal-body h3 {
@@ -2149,22 +2149,22 @@ body.night-mode .legal-modal-body h3 {
     .legal-modal-wrapper {
         max-width: 95%;
     }
-    
+
     .legal-modal-close {
         top: -50px;
         right: 0;
         width: 45px;
         height: 45px;
     }
-    
+
     .legal-modal-header {
         padding: 30px 25px 25px;
     }
-    
+
     .legal-modal-header h2 {
         font-size: 1.8rem;
     }
-    
+
     .legal-modal-body {
         padding: 30px 25px;
     }
@@ -2176,11 +2176,11 @@ body.night-mode .legal-modal-body h3 {
         right: 20px;
         position: fixed;
     }
-    
+
     .legal-modal-header h2 {
         font-size: 1.6rem;
     }
-    
+
     .legal-modal-body {
         padding: 25px 20px;
         font-size: 0.95rem;
@@ -2193,7 +2193,7 @@ body.night-mode .legal-modal-body h3 {
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
         gap: 20px;
     }
-    
+
     .gallery-nav {
         width: 50px;
         height: 50px;
@@ -2206,25 +2206,25 @@ body.night-mode .legal-modal-body h3 {
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 15px;
     }
-    
+
     .gallery-item {
         aspect-ratio: 1/1;
     }
-    
+
     .gallery-overlay {
         padding: 20px 15px 15px;
     }
-    
+
     .gallery-nav {
         width: 45px;
         height: 45px;
         font-size: 1.2rem;
     }
-    
+
     .gallery-nav.prev {
         left: 10px;
     }
-    
+
     .gallery-nav.next {
         right: 10px;
     }
@@ -2235,15 +2235,15 @@ body.night-mode .legal-modal-body h3 {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
-    
+
     .gallery-overlay h3 {
         font-size: 1rem;
     }
-    
+
     .gallery-caption {
         font-size: 0.8rem;
     }
-    
+
     .gallery-view-btn {
         width: 35px;
         height: 35px;
@@ -2347,7 +2347,7 @@ body.night-mode .legal-modal-body h3 {
             border-color: var(--primary);
             outline: none;
             transform: scale(1.02);
-            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.1);
         }
 
 
@@ -2584,15 +2584,15 @@ body.night-mode .legal-modal-body h3 {
             .hero h1 {
                 font-size: 3rem;
             }
-            
+
             .about-content {
                 flex-direction: column;
             }
-            
+
             .contact-content {
                 flex-direction: column;
             }
-            
+
             .process-steps {
                 justify-content: center;
             }
@@ -2637,9 +2637,9 @@ body.night-mode .legal-modal-body h3 {
     .nav-links li:last-child {
         margin-top: 20px;
         padding-top: 20px;
-        border-top: 2px solid rgba(108, 99, 255, 0.1);
+        border-top: 2px solid rgba(220, 38, 38, 0.1);
     }
-    
+
     .nav-links li:last-child a {
         background: var(--primary);
         color: white !important;
@@ -2653,19 +2653,19 @@ body.night-mode .legal-modal-body h3 {
         display: block;
         border: none;
     }
-    
+
     .nav-links li:last-child a:hover {
         background: var(--secondary);
         transform: translateY(-3px);
         box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
         color: white !important;
     }
-    
+
     .nav-links li:last-child a:active {
         transform: translateY(0);
         box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
     }
-    
+
     /* Custom focus style for mobile */
     .nav-links li:last-child a:focus {
         outline: 2px solid var(--accent);
@@ -2702,18 +2702,18 @@ body.night-mode .legal-modal-body h3 {
                 max-height: 75vh;
                 overflow-y: auto;
             }
-            
+
             #quote-modal .form-group {
                 margin-bottom: 12px;
             }
-            
+
             #quote-modal .form-group input,
             #quote-modal .form-group textarea,
             #quote-modal .form-group select {
                 padding: 10px 12px;
                 font-size: 0.9rem;
             }
-            
+
             #quote-modal h2 {
                 font-size: 1.6rem;
                 margin-bottom: 15px;
@@ -2729,7 +2729,7 @@ body.night-mode .legal-modal-body h3 {
                 width: 95%;
                 top: 10px;
             }
-            
+
             .nav-links {
                 position: fixed;
                 top: 0;
@@ -2747,41 +2747,41 @@ body.night-mode .legal-modal-body h3 {
                 transform: translateY(-20px);
                 border-radius: 15px;
             }
-            
+
             .nav-links.active {
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
             }
-            
+
             .nav-links li {
                 margin: 15px 0;
             }
-            
+
             .mobile-menu-btn {
                 display: block;
                 z-index: 1002;
             }
-            
+
             .hero h1 {
                 font-size: 2.5rem;
             }
-            
+
             .hero p {
                 font-size: 1.1rem;
             }
-            
+
             .section-title h2 {
                 font-size: 2rem;
             }
-            
+
             /* Center process steps on mobile */
             .process-steps {
                 justify-content: center;
                 align-items: center;
                 flex-direction: column;
             }
-            
+
             .step {
                 width: 100%;
                 max-width: 350px;
@@ -2800,16 +2800,16 @@ body.night-mode .legal-modal-body h3 {
             .hero h1 {
                 font-size: 2rem;
             }
-            
+
             .hero p {
                 font-size: 1rem;
             }
-            
-            
+
+
             .footer-column {
                 min-width: 100%;
             }
-            
+
 
             .scroll-to-top {
                 bottom: 15px;
@@ -2828,7 +2828,7 @@ body.night-mode .legal-modal-body h3 {
         margin-right: auto !important;
         text-align: center !important;
     }
-    
+
     /* Optional: Make it full width on very small screens */
     @media (max-width: 576px) {
         .team-button {
@@ -2844,7 +2844,7 @@ body.night-mode .legal-modal-body h3 {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(42, 45, 67, 0.94);
+    background: rgba(46, 46, 46, 0.94);
     backdrop-filter: blur(12px);
     align-items: center;
     justify-content: center;
@@ -2884,7 +2884,7 @@ body.night-mode .legal-modal-body h3 {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0,0.2);
     transition: all 0.3s ease;
 }
 
@@ -2904,7 +2904,7 @@ body.night-mode .legal-modal-body h3 {
         height: 52px;
         z-index: 9999 !important;   /* forces it above everything */
         background: white;         /* ensures no transparency issues */
-        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0,0.3);
     }
 }
 
@@ -2916,7 +2916,7 @@ body.night-mode .legal-modal-body h3 {
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0,0.35);
     animation: modalPop 0.45s ease-out forwards;
 }
 
@@ -2932,7 +2932,7 @@ body.night-mode .legal-modal-body h3 {
 }
 
 .modal-header {
-    background: #2A2D43;
+    background: #2e2e2e;
     color: white;
     text-align: center;
     padding: 50px 40px 30px;
@@ -2969,7 +2969,7 @@ body.night-mode .legal-modal-body h3 {
 .form-group textarea {
     width: 100%;
     padding: 17px 20px;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #e7e7e7;
     border-radius: 14px;
     background: #fbfbfd;
     font-size: 1rem;
@@ -2979,7 +2979,7 @@ body.night-mode .legal-modal-body h3 {
 /* Beautiful dropdown styling */
 .form-group select {
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C63FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 18px center;
     background-size: 16px;
@@ -2991,7 +2991,7 @@ body.night-mode .legal-modal-body h3 {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 5px rgba(108, 99, 255, 0.18);
+    box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.18);
 }
 
 .modal-submit {
@@ -3014,12 +3014,12 @@ body.night-mode .legal-modal-body h3 {
     .theme-toggle {
         margin-left: 15px;
     }
-    
+
     .toggle-slider {
         width: 55px;
         height: 28px;
     }
-    
+
     #theme-toggle-checkbox:checked + .toggle-slider .toggle-ball {
         transform: translateX(24px);
     }
@@ -3032,17 +3032,17 @@ body.night-mode .legal-modal-body h3 {
         right: 60px; /* Position next to menu button */
         margin-left: 0;
     }
-    
+
     .toggle-slider {
         width: 50px;
         height: 26px;
     }
-    
+
     .toggle-ball {
         width: 20px;
         height: 20px;
     }
-    
+
     #theme-toggle-checkbox:checked + .toggle-slider .toggle-ball {
         transform: translateX(24px);
     }
@@ -3086,14 +3086,14 @@ body.night-mode .legal-modal-body h3 {
 
 .newsletter-popup.error {
     border: 2px solid var(--secondary);
-    background: linear-gradient(135deg, var(--secondary) 0%, #ff4d6d 100%);
+    background: linear-gradient(135deg, var(--secondary) 0%, #dc2626 100%);
     color: white;
 }
 
 /* Night Mode Adjustments */
 body.night-mode .newsletter-popup {
-    background: #2A2D43;
-    color: #E8EAF0;
+    background: #2e2e2e;
+    color: #e8eaf0;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -3102,7 +3102,7 @@ body.night-mode .newsletter-popup.success {
 }
 
 body.night-mode .newsletter-popup.error {
-    background: linear-gradient(135deg, var(--secondary) 0%, #ff4d6d 100%);
+    background: linear-gradient(135deg, var(--secondary) 0%, #dc2626 100%);
 }
 
 
@@ -3130,7 +3130,7 @@ body.night-mode .newsletter-popup.error {
 #zcampaignOptinForm input[type="text"] {
     width: 100%;
     padding: 12px 15px;
-    border: 2px solid rgba(108, 117, 125, 0.15); /* Subtle grey border matching navbar */
+    border: 2px solid rgba(116, 116, 116, 0.15); /* Subtle grey border matching navbar */
     border-radius: var(--border-radius); /* 20px */
     font-size: 1rem;
     font-family: 'Inter', sans-serif;
@@ -3141,20 +3141,20 @@ body.night-mode .newsletter-popup.error {
 }
 
 #zcampaignOptinForm input[type="text"]:focus {
-    border-color: var(--primary); /* #6C63FF */
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1); /* Glow */
+    border-color: var(--primary); /* #dc2626 */
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1); /* Glow */
     outline: none;
 }
 
 #zcampaignOptinForm input[type="text"]::placeholder {
-    color: #8A8FB5; /* Muted grey */
+    color: #919191; /* Muted grey */
     opacity: 0.7;
 }
 
 #zcWebOptin {
     width: 100%;
     padding: 12px 15px;
-    background: var(--primary); /* #6C63FF */
+    background: var(--primary); /* #dc2626 */
     color: white;
     border: none;
     border-radius: var(--border-radius);
@@ -3198,8 +3198,8 @@ body.night-mode .newsletter-popup.error {
 
 /* Success/Error Messages */
 #Zc_SignupSuccess {  /* If Zoho adds this on success */
-    background: rgba(73, 140, 132, 0.1) !important; /* Light green */
-    border: 2px solid rgb(73, 140, 132) !important;
+    background: rgba(220, 38, 38, 0.1) !important; /* Light green */
+    border: 2px solid rgb(220, 38, 38) !important;
     color: var(--dark);
     border-radius: var(--border-radius);
     padding: 15px !important;
@@ -3217,22 +3217,22 @@ body.night-mode .newsletter-popup.error {
 
 /* Night Mode Styles */
 body.night-mode #SIGNUP_HEADING {
-    color: #E8EAF0;
+    color: #e8eaf0;
 }
 
 body.night-mode #zcampaignOptinForm input[type="text"] {
-    background: #1A1D2E;
-    border-color: #3A3F5C;
-    color: #E8EAF0;
+    background: #1e1e1e;
+    border-color: #dc2626;
+    color: #e8eaf0;
 }
 
 body.night-mode #zcampaignOptinForm input[type="text"]:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 body.night-mode #zcampaignOptinForm input[type="text"]::placeholder {
-    color: #8A8FB5;
+    color: #919191;
     opacity: 0.7;
 }
 
@@ -3242,13 +3242,13 @@ body.night-mode #zcWebOptin {
 }
 
 body.night-mode #zcWebOptin:hover {
-    background: var(--accent); /* #36D1DC */
+    background: var(--accent); /* #dc2626 */
 }
 
 body.night-mode #Zc_SignupSuccess {
-    background: rgba(73, 140, 132, 0.2) !important;
-    border-color: rgb(73, 140, 132) !important;
-    color: #E8EAF0;
+    background: rgba(220, 38, 38, 0.2) !important;
+    border-color: rgb(220, 38, 38) !important;
+    color: #e8eaf0;
 }
 
 body.night-mode #errorMsgDiv {
@@ -3324,17 +3324,17 @@ body.night-mode #errorMsgDiv {
 
 /* Night Mode Support */
 body.night-mode .business-registration-row {
-    border-color: rgba(54, 209, 220, 0.2);
+    border-color: rgba(220, 38, 38, 0.2);
 }
 
 body.night-mode .registration-label {
-    color: #B0B5CC;
+    color: #b6b6b6;
 }
 
 body.night-mode .registration-value {
-    color: #E8EAF0;
-    background: rgba(42, 45, 67, 0.6);
-    border-color: rgba(54, 209, 220, 0.3);
+    color: #e8eaf0;
+    background: rgba(46, 46, 46, 0.6);
+    border-color: rgba(220, 38, 38, 0.3);
 }
 
 /* Responsive Design */
@@ -3342,7 +3342,7 @@ body.night-mode .registration-value {
     .registration-grid {
         gap: 20px;
     }
-    
+
     .registration-item {
         min-width: 180px;
     }
@@ -3353,18 +3353,18 @@ body.night-mode .registration-value {
         margin: 30px 0 25px;
         padding: 20px 0;
     }
-    
+
     .registration-grid {
         flex-direction: column;
         align-items: center;
         gap: 15px;
     }
-    
+
     .registration-item {
         width: 100%;
         max-width: 350px;
     }
-    
+
     .registration-value {
         max-width: 100%;
         font-size: 0.9rem;
@@ -3376,12 +3376,12 @@ body.night-mode .registration-value {
         margin: 25px 0 20px;
         padding: 15px 0;
     }
-    
+
     .business-registration-row h4 {
         font-size: 1rem;
         margin-bottom: 15px;
     }
-    
+
     .registration-value {
         font-size: 0.85rem;
         padding: 6px 12px;
@@ -3391,24 +3391,24 @@ body.night-mode .registration-value {
 
 /* Modern refresh overrides */
 :root {
-    --primary: #7c3aed;
+    --primary: #dc2626;
     --secondary: #dc2626;
-    --accent: #14b8a6;
-    --dark: #111827;
+    --accent: #dc2626;
+    --dark: #181818;
     --light: #f7f8fb;
-    --ink-muted: #5b6475;
+    --ink-muted: #636363;
     --panel: rgba(255, 255, 255, 0.92);
     --panel-solid: #ffffff;
-    --line: rgba(17, 24, 39, 0.1);
-    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
-    --soft-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    --line: rgba(24, 24, 24, 0.1);
+    --shadow: 0 18px 48px rgba(23, 23, 23, 0.12);
+    --soft-shadow: 0 12px 30px rgba(23, 23, 23, 0.08);
     --toon-shadow: 0 10px 24px rgba(220, 38, 38, 0.28);
     --border-radius: 8px;
 }
 
 body {
     background:
-        radial-gradient(circle at 12% 12%, rgba(20, 184, 166, 0.12), transparent 28%),
+        radial-gradient(circle at 12% 12%, rgba(220, 38, 38, 0.12), transparent 28%),
         radial-gradient(circle at 88% 8%, rgba(220, 38, 38, 0.1), transparent 26%),
         var(--light);
     color: var(--dark);
@@ -3418,15 +3418,15 @@ body {
 
 body.night-mode {
     --dark: #f8fafc;
-    --light: #0f172a;
-    --panel: rgba(15, 23, 42, 0.9);
-    --panel-solid: #151f32;
-    --line: rgba(226, 232, 240, 0.12);
-    --ink-muted: #aab6ca;
+    --light: #171717;
+    --panel: rgba(23, 23, 23, 0.9);
+    --panel-solid: #1e1e1e;
+    --line: rgba(231, 231, 231, 0.12);
+    --ink-muted: #b5b5b5;
     background:
-        radial-gradient(circle at 12% 12%, rgba(20, 184, 166, 0.16), transparent 30%),
-        radial-gradient(circle at 88% 6%, rgba(124, 58, 237, 0.2), transparent 26%),
-        #09111f;
+        radial-gradient(circle at 12% 12%, rgba(220, 38, 38, 0.16), transparent 30%),
+        radial-gradient(circle at 88% 6%, rgba(220, 38, 38, 0.2), transparent 26%),
+        #101010;
 }
 
 section {
@@ -3447,14 +3447,14 @@ section {
     border: 1px solid rgba(255, 255, 255, 0.5) !important;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.86);
-    box-shadow: 0 16px 50px rgba(15, 23, 42, 0.13);
+    box-shadow: 0 16px 50px rgba(23, 23, 23, 0.13);
     animation: none !important;
 }
 
 body.night-mode .navbar,
 body.night-mode .navbar.scrolled {
-    background: rgba(15, 23, 42, 0.86);
-    border-color: rgba(148, 163, 184, 0.18) !important;
+    background: rgba(23, 23, 23, 0.86);
+    border-color: rgba(161, 161, 161, 0.18) !important;
     box-shadow: 0 18px 56px rgba(0, 0, 0, 0.42);
 }
 
@@ -3486,7 +3486,7 @@ body.night-mode .navbar .nav-links li:not(:last-child) a {
     min-height: 40px;
     padding: 0 12px;
     border-radius: 8px;
-    color: #1f2937;
+    color: #282828;
     font-size: 0.94rem;
     font-weight: 650;
 }
@@ -3496,7 +3496,7 @@ body.night-mode .navbar .nav-links li:not(:last-child) a {
 }
 
 .nav-links a:hover {
-    background: rgba(124, 58, 237, 0.08);
+    background: rgba(220, 38, 38, 0.08);
     color: var(--primary);
 }
 
@@ -3504,7 +3504,7 @@ body.night-mode .navbar .nav-links li:not(:last-child) a {
 body.night-mode .nav-links li:last-child a {
     background: var(--dark);
     color: var(--light) !important;
-    box-shadow: 0 10px 22px rgba(17, 24, 39, 0.18);
+    box-shadow: 0 10px 22px rgba(24, 24, 24, 0.18);
 }
 
 .nav-links li:last-child a:hover {
@@ -3515,7 +3515,7 @@ body.night-mode .nav-links li:last-child a {
     width: 54px;
     height: 30px;
     padding: 3px;
-    background: #111827;
+    background: #181818;
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: none;
     overflow: hidden;
@@ -3543,7 +3543,7 @@ body.night-mode .nav-links li:last-child a {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: rgba(7, 13, 24, 0.54);
+    background: rgba(13, 13, 13, 0.54);
 }
 
 .hero::after {
@@ -3624,7 +3624,7 @@ body.night-mode .nav-links li:last-child a {
 #zcWebOptin:hover {
     background: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 16px 30px rgba(124, 58, 237, 0.24);
+    box-shadow: 0 16px 30px rgba(220, 38, 38, 0.24);
 }
 
 .section-title {
@@ -3666,7 +3666,7 @@ body.night-mode .nav-links li:last-child a {
 body.night-mode .portfolio,
 body.night-mode .blog,
 body.night-mode .gallery {
-    background: rgba(15, 23, 42, 0.34);
+    background: rgba(23, 23, 23, 0.34);
 }
 
 .process-steps,
@@ -3711,7 +3711,7 @@ body.night-mode .gallery {
 .blog-card:hover,
 .gallery-item:hover {
     transform: translateY(-5px);
-    border-color: rgba(124, 58, 237, 0.22);
+    border-color: rgba(220, 38, 38, 0.22);
     box-shadow: var(--shadow);
 }
 
@@ -3721,7 +3721,7 @@ body.night-mode .gallery {
     color: rgba(255, 255, 255, 0.94);
     text-shadow: none;
     border-color: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 16px 28px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 16px 28px rgba(220, 38, 38, 0.2);
 }
 
 .step-icon,
@@ -3729,7 +3729,7 @@ body.night-mode .gallery {
     width: 68px;
     height: 68px;
     border-radius: 8px;
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(220, 38, 38, 0.1);
     color: var(--primary);
 }
 
@@ -3801,7 +3801,7 @@ body.night-mode .gallery {
 .video-thumbnail {
     height: auto;
     aspect-ratio: 16 / 9;
-    background: #0f172a;
+    background: #171717;
 }
 
 .youtube-embed,
@@ -3836,8 +3836,8 @@ body.night-mode .gallery {
     min-height: 28px;
     padding: 6px 10px;
     border-radius: 8px;
-    background: rgba(20, 184, 166, 0.1);
-    color: #0f766e;
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
     font-size: 0.78rem;
     font-weight: 750;
 }
@@ -3907,7 +3907,7 @@ body.night-mode .gallery {
 
 .blog-image::before,
 .gallery-overlay {
-    background: rgba(17, 24, 39, 0.76);
+    background: rgba(24, 24, 24, 0.76);
 }
 
 .contact-detail {
@@ -3919,7 +3919,7 @@ body.night-mode .gallery {
 
 .contact-detail i {
     border-radius: 8px;
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(220, 38, 38, 0.1);
     color: var(--primary);
     box-shadow: none;
 }
@@ -3931,7 +3931,7 @@ body.night-mode .gallery {
     border: 1px solid var(--line);
     border-radius: 8px !important;
     background: rgba(255, 255, 255, 0.92);
-    color: #111827;
+    color: #181818;
     box-shadow: none;
 }
 
@@ -3939,16 +3939,16 @@ body.night-mode .gallery {
 .form-group select:focus,
 .form-group textarea:focus,
 #zcampaignOptinForm input[type="text"]:focus {
-    border-color: rgba(124, 58, 237, 0.55);
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    border-color: rgba(220, 38, 38, 0.55);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
 }
 
 body:not(.night-mode) .contact-form {
     padding: 34px;
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96));
-    border: 1px solid rgba(17, 24, 39, 0.08);
-    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(24, 24, 24, 0.08);
+    box-shadow: 0 24px 70px rgba(23, 23, 23, 0.12);
 }
 
 .contact-form form {
@@ -3961,7 +3961,7 @@ body:not(.night-mode) .contact-form {
 }
 
 .contact-form .form-group label {
-    color: #1f2937;
+    color: #282828;
     font-size: 0.9rem;
     font-weight: 750;
 }
@@ -3970,7 +3970,7 @@ body:not(.night-mode) .contact-form .form-group input,
 body:not(.night-mode) .contact-form .form-group textarea {
     min-height: 52px;
     background: #ffffff;
-    border: 1px solid rgba(17, 24, 39, 0.12);
+    border: 1px solid rgba(24, 24, 24, 0.12);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -3983,8 +3983,8 @@ body:not(.night-mode) .contact-form .form-group input:focus,
 body:not(.night-mode) .contact-form .form-group textarea:focus {
     transform: none;
     background: #ffffff;
-    border-color: rgba(124, 58, 237, 0.62);
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    border-color: rgba(220, 38, 38, 0.62);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
 }
 
 .contact-form .cta-button {
@@ -4005,7 +4005,7 @@ footer #SIGNUP_HEADING {
 }
 
 footer {
-    background: #0b1220;
+    background: #121212;
     padding-top: 84px;
 }
 
@@ -4023,7 +4023,7 @@ footer {
 
 .footer-column p,
 .footer-links a {
-    color: rgba(226, 232, 240, 0.76);
+    color: rgba(231, 231, 231, 0.76);
 }
 
 .footer-links a:hover {
@@ -4037,7 +4037,7 @@ footer {
 }
 
 .business-registration-row {
-    border-color: rgba(226, 232, 240, 0.16);
+    border-color: rgba(231, 231, 231, 0.16);
 }
 
 .scroll-to-top {
@@ -4050,13 +4050,13 @@ footer {
 .team-modal,
 .legal-modal,
 .blog-modal {
-    background: rgba(8, 13, 24, 0.78);
+    background: rgba(13, 13, 13, 0.78);
 }
 
 .modal-header,
 .blog-article-header,
 .legal-modal-header {
-    background: #111827;
+    background: #181818;
     color: white;
 }
 
@@ -4109,15 +4109,15 @@ body.night-mode .form-group input,
 body.night-mode .form-group select,
 body.night-mode .form-group textarea,
 body.night-mode #zcampaignOptinForm input[type="text"] {
-    background: #0f172a;
-    border-color: rgba(226, 232, 240, 0.14);
+    background: #171717;
+    border-color: rgba(231, 231, 231, 0.14);
     color: #f8fafc;
 }
 
 body.night-mode .video-tag,
 body.night-mode .skill-tag {
-    background: rgba(20, 184, 166, 0.16);
-    color: #5eead4;
+    background: rgba(220, 38, 38, 0.16);
+    color: #dc2626;
 }
 
 @media (max-width: 992px) {
@@ -4158,7 +4158,7 @@ body.night-mode .skill-tag {
         width: 42px;
         height: 42px;
         border-radius: 8px;
-        background: rgba(124, 58, 237, 0.1);
+        background: rgba(220, 38, 38, 0.1);
     }
 
     .theme-toggle {
@@ -4177,7 +4177,7 @@ body.night-mode .skill-tag {
     }
 
     body.night-mode .navbar .nav-links {
-        background: rgba(15, 23, 42, 0.96) !important;
+        background: rgba(23, 23, 23, 0.96) !important;
         backdrop-filter: blur(10px);
     }
 
@@ -4199,7 +4199,7 @@ body.night-mode .skill-tag {
         width: 100%;
         margin-top: 10px !important;
         padding-top: 12px !important;
-        border-top: 1px solid rgba(124, 58, 237, 0.14) !important;
+        border-top: 1px solid rgba(220, 38, 38, 0.14) !important;
     }
 
     .nav-links li:last-child a,
@@ -4353,7 +4353,7 @@ body.night-mode .skill-tag {
     --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
     --motion-fast: 160ms;
     --motion-medium: 280ms;
-    --focus-ring: 0 0 0 4px rgba(124, 58, 237, 0.16);
+    --focus-ring: 0 0 0 4px rgba(220, 38, 38, 0.16);
 }
 
 :where(a, button, input, select, textarea, .cta-button, .nav-links a, .step, .partner-card, .video-item, .blog-card, .gallery-item, .contact-detail, .team-member, .modal-card, .team-modal-content) {
@@ -4368,14 +4368,14 @@ body.night-mode .skill-tag {
 }
 
 .nav-links a.is-active {
-    background: rgba(124, 58, 237, 0.11);
+    background: rgba(220, 38, 38, 0.11);
     color: var(--primary);
 }
 
 body.night-mode .nav-links a.is-active {
     background: transparent !important;
-    color: #5eead4;
-    box-shadow: inset 0 -2px 0 #5eead4;
+    color: #dc2626;
+    box-shadow: inset 0 -2px 0 #dc2626;
 }
 
 .cta-button,
@@ -4414,7 +4414,7 @@ body.night-mode .nav-links a.is-active {
     z-index: -1;
     opacity: 0;
     pointer-events: none;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(124, 58, 237, 0.12), transparent 38%);
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(220, 38, 38, 0.12), transparent 38%);
     transition: opacity var(--motion-medium) var(--ease-standard);
 }
 
@@ -4425,7 +4425,7 @@ body.night-mode .blog-card::after,
 body.night-mode .gallery-item::after,
 body.night-mode .contact-detail::after,
 body.night-mode .team-member::after {
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(20, 184, 166, 0.14), transparent 42%);
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(220, 38, 38, 0.14), transparent 42%);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -4485,13 +4485,13 @@ body.night-mode .team-member::after {
 #process {
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(248, 250, 252, 0.18)),
-        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.08), transparent 34%);
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.08), transparent 34%);
 }
 
 body.night-mode #process {
     background:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.42), rgba(9, 17, 31, 0.12)),
-        radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.12), transparent 36%);
+        linear-gradient(180deg, rgba(23, 23, 23, 0.42), rgba(16, 16, 16, 0.12)),
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.12), transparent 36%);
 }
 
 .process-steps {
@@ -4509,18 +4509,18 @@ body.night-mode #process {
     padding: 24px;
     overflow: hidden;
     text-align: left;
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(161, 161, 161, 0.22);
     border-radius: 8px;
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.92));
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 14px 34px rgba(23, 23, 23, 0.08);
     transform-origin: center bottom;
 }
 
 body.night-mode .process-steps .step {
     background:
-        linear-gradient(180deg, rgba(21, 31, 50, 0.98), rgba(15, 23, 42, 0.92));
-    border-color: rgba(226, 232, 240, 0.12);
+        linear-gradient(180deg, rgba(30, 30, 30, 0.98), rgba(23, 23, 23, 0.92));
+    border-color: rgba(231, 231, 231, 0.12);
 }
 
 .process-steps .step-number {
@@ -4530,9 +4530,9 @@ body.night-mode .process-steps .step {
     justify-self: start;
     margin-bottom: 22px;
     padding: 6px 10px;
-    border: 1px solid rgba(124, 58, 237, 0.18);
+    border: 1px solid rgba(220, 38, 38, 0.18);
     border-radius: 999px;
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(220, 38, 38, 0.1);
     color: var(--primary);
     box-shadow: none;
     font-size: 0.78rem;
@@ -4545,9 +4545,9 @@ body.night-mode .process-steps .step {
 }
 
 body.night-mode .process-steps .step-number {
-    background: rgba(20, 184, 166, 0.12);
-    border-color: rgba(20, 184, 166, 0.28);
-    color: #5eead4;
+    background: rgba(220, 38, 38, 0.12);
+    border-color: rgba(220, 38, 38, 0.28);
+    color: #dc2626;
 }
 
 .process-steps .step-icon {
@@ -4557,13 +4557,13 @@ body.night-mode .process-steps .step-number {
     border-radius: 8px;
     background: #ffffff;
     color: var(--primary);
-    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.13);
+    box-shadow: 0 10px 24px rgba(220, 38, 38, 0.13);
     font-size: 1.25rem;
 }
 
 body.night-mode .process-steps .step-icon {
     background: rgba(255, 255, 255, 0.06);
-    color: #5eead4;
+    color: #dc2626;
 }
 
 .process-steps .step h3 {
@@ -4639,12 +4639,12 @@ body.night-mode .process-steps .step-icon {
 @media (hover: hover) {
     .process-steps .step:hover {
         animation: processSpringShake 620ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
-        border-color: rgba(124, 58, 237, 0.32);
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+        border-color: rgba(220, 38, 38, 0.32);
+        box-shadow: 0 24px 60px rgba(23, 23, 23, 0.16);
     }
 
     body.night-mode .process-steps .step:hover {
-        border-color: rgba(20, 184, 166, 0.34);
+        border-color: rgba(220, 38, 38, 0.34);
         box-shadow: 0 26px 66px rgba(0, 0, 0, 0.38);
     }
 
@@ -4655,13 +4655,13 @@ body.night-mode .process-steps .step-icon {
     .video-item:hover,
     .blog-card:hover {
         animation: contentCardSpringShake 620ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
-        border-color: rgba(124, 58, 237, 0.32);
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+        border-color: rgba(220, 38, 38, 0.32);
+        box-shadow: 0 24px 60px rgba(23, 23, 23, 0.16);
     }
 
     body.night-mode .video-item:hover,
     body.night-mode .blog-card:hover {
-        border-color: rgba(20, 184, 166, 0.34);
+        border-color: rgba(220, 38, 38, 0.34);
         box-shadow: 0 26px 66px rgba(0, 0, 0, 0.38);
     }
 
@@ -4722,13 +4722,13 @@ body.night-mode .process-steps .step-icon {
             inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: linear-gradient(120deg, #b9b3ff, #ff9fb8, #8eeaf2, #a79dff, #ffb3b3, #b9b3ff);
+            background: linear-gradient(120deg, #ffb3b3, #ff9f9f, #ff9696, #ff9d9d, #ffb3b3, #ffb3b3);
             background-size: 400% 400%;
             animation: boomGradientShift 10s ease-in-out infinite;
         }
 
         body.night-mode::before {
-            background: linear-gradient(120deg, #1b1550, #5b2a86, #0f6a7a, #7a2850, #1b1550);
+            background: linear-gradient(120deg, #1b1b1b, #dc2626, #dc2626, #dc2626, #1b1b1b);
             background-size: 400% 400%;
             animation: boomGradientShift 12s ease-in-out infinite;
         }
@@ -4748,7 +4748,7 @@ body.night-mode .process-steps .step-icon {
         }
         body.night-mode .portfolio,
         body.night-mode .blog {
-            background: rgba(26, 29, 46, 0.4);
+            background: rgba(30, 30, 30, 0.4);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -4818,7 +4818,7 @@ body.night-mode .process-steps .step-icon {
             border-radius: 50%;
             background:
                 radial-gradient(circle at 35% 30%, rgba(220, 38, 38, 0.55), transparent 55%),
-                radial-gradient(circle at 70% 75%, rgba(124, 58, 237, 0.55), transparent 60%);
+                radial-gradient(circle at 70% 75%, rgba(220, 38, 38, 0.55), transparent 60%);
             filter: blur(38px);
         }
 
@@ -4993,7 +4993,7 @@ body.night-mode .process-steps .step-icon {
     <div class="logo">
     <!-- Light mode logo (shown by default) -->
     <img src="images/blogo.PNG" alt="Boom logo" class="logo-image logo-light" width="490" height="167">
-    
+
     <!-- Dark mode logo (hidden by default) -->
     <img src="images/blogo-dark.png" alt="Boom logo" class="logo-image logo-dark" width="490" height="167">
 </div>
@@ -5007,7 +5007,7 @@ body.night-mode .process-steps .step-icon {
         <li><a href="#contact">Contact</a></li>
         <li><a href="#" id="quote-btn">Get Quote</a></li>
     </ul>
-    
+
     <!-- Night Mode Toggle -->
     <div class="theme-toggle">
         <input type="checkbox" id="theme-toggle-checkbox" role="switch" aria-label="Dark mode">
@@ -5019,7 +5019,7 @@ body.night-mode .process-steps .step-icon {
             <span class="toggle-ball" aria-hidden="true"></span>
         </label>
     </div>
-    
+
     <div class="mobile-menu-btn">
         <i class="fas fa-bars"></i>
     </div>
@@ -5142,7 +5142,7 @@ body.night-mode .process-steps .step-icon {
             </div>
         </div>
     </div>
-    
+
     <!-- Character Animation -->
     <div class="video-item">
         <div class="video-thumbnail">
@@ -5160,7 +5160,7 @@ body.night-mode .process-steps .step-icon {
             </div>
         </div>
     </div>
-    
+
     <!-- Architecture -->
     <div class="video-item">
         <div class="video-thumbnail">
@@ -5217,7 +5217,7 @@ body.night-mode .process-steps .step-icon {
     </div>
 
 
-    
+
     <!-- Explainer Video -->
     <div class="video-item">
         <div class="video-thumbnail">
@@ -5269,7 +5269,7 @@ body.night-mode .process-steps .step-icon {
                 <p>Boom Innovation Studio is a premier animation agency specializing in creating captivating visual experiences for brands worldwide. With over 5 years of experience, our team of talented artists and animators brings stories to life through cutting-edge animation techniques.</p>
                 <p>We believe in the power of animation to transform complex ideas into engaging visual narratives that resonate with audiences. Our toon-themed approach adds a unique, playful touch to every project while maintaining professional quality.</p>
                 <p>From character animation to product visualization, we work closely with our clients to ensure their vision is realized in every frame. Our passion for animation drives us to push creative boundaries and deliver exceptional results.</p>
-                
+
                 <!-- Add this button -->
                 <button class="cta-button team-button" id="team-modal-btn">
                     Read About The Team
@@ -5309,7 +5309,7 @@ body.night-mode .process-steps .step-icon {
                     </div>
                 </div>
             </div>
-            
+
             <!-- Team Member 2 -->
             <div class="team-member">
     <div class="member-image">
@@ -5434,7 +5434,7 @@ body.night-mode .process-steps .step-icon {
                     <p class="gallery-caption">Behind the scenes of our animation workflow</p>
                 </div>
             </div>
-            
+
             <!-- Gallery Item 2 -->
             <div class="gallery-item" data-gallery="2">
                 <img src="images/team.jpg" alt="3D Modeling" class="gallery-image">
@@ -5446,7 +5446,7 @@ body.night-mode .process-steps .step-icon {
                     <p class="gallery-caption">Detailed character and environment modeling</p>
                 </div>
             </div>
-            
+
             <!-- Gallery Item 3 -->
             <div class="gallery-item" data-gallery="3">
                 <img src="images/team.jpg" alt="Animation Studio" class="gallery-image">
@@ -5458,7 +5458,7 @@ body.night-mode .process-steps .step-icon {
                     <p class="gallery-caption">Our state-of-the-art animation setup</p>
                 </div>
             </div>
-            
+
             <!-- Gallery Item 4 -->
             <div class="gallery-item" data-gallery="4">
                 <img src="images/team.jpg" alt="Team Collaboration" class="gallery-image">
@@ -5470,7 +5470,7 @@ body.night-mode .process-steps .step-icon {
                     <p class="gallery-caption">Brainstorming sessions and creative meetings</p>
                 </div>
             </div>
-            
+
             <!-- Gallery Item 5 -->
             <div class="gallery-item" data-gallery="5">
                 <img src="images/team.jpg" alt="Rendering Process" class="gallery-image">
@@ -5482,7 +5482,7 @@ body.night-mode .process-steps .step-icon {
                     <p class="gallery-caption">High-quality rendering and visual effects</p>
                 </div>
             </div>
-            
+
             <!-- Gallery Item 6 -->
             <div class="gallery-item" data-gallery="6">
                 <img src="images/team.jpg" alt="Project Showcase" class="gallery-image">
@@ -5552,7 +5552,7 @@ body.night-mode .process-steps .step-icon {
                         <a href="https://www.instagram.com/boominnovationstudio/"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.youtube.com/@boominnovationstudio"><i class="fab fa-youtube"></i></a>
                         <a href="https://www.facebook.com/share/1HVHNU4JGm/"><i class="fab fa-facebook-f"></i></a>
-                        
+
                     </div>
                 </div>
                 <div class="contact-form">
@@ -5561,7 +5561,7 @@ body.night-mode .process-steps .step-icon {
                         <input type="hidden" name="_subject" value="New Contact Form Submission - Boom Innovation Studio">
                         <div aria-hidden="true" style="position:absolute;left:-9999px"><input type="text" name="sf_extra" tabindex="-1" autocomplete="off"></div>
                         <input type="hidden" name="redirect" value="https://www.boomistudio.com/contact-submission.html">
-                        
+
                         <div class="form-group">
                             <label for="contact-name">Your Name *</label>
                             <input type="text" id="contact-name" name="name" placeholder="Enter your name" required>
@@ -5597,7 +5597,7 @@ body.night-mode .process-steps .step-icon {
                         <a href="https://www.instagram.com/boominnovationstudio/"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.youtube.com/@boominnovationstudio"><i class="fab fa-youtube"></i></a>
                         <a href="https://www.facebook.com/share/1HVHNU4JGm/"><i class="fab fa-facebook-f"></i></a>
-                        
+
                     </div>
                 </div>
                 <div class="footer-column">
@@ -5649,7 +5649,7 @@ body.night-mode .process-steps .step-icon {
                 <h3>Newsletter</h3>
                 <div id="SIGNUP_HEADING">Join the Boom Newsletter to keep up with the latest insights and offers.</div>
                 <div style="position:relative;">
-                    <div id="Zc_SignupSuccess" style="display:none;position:absolute;margin-left:4%;width:90%;background-color: white; padding: 3px; border: 3px solid rgb(194, 225, 154);  margin-top: 10px;margin-bottom:10px;word-break:break-all; border-radius: 20px; ">
+                    <div id="Zc_SignupSuccess" style="display:none;position:absolute;margin-left:4%;width:90%;background-color: white; padding: 3px; border: 3px solid rgb(255, 175, 175);  margin-top: 10px;margin-bottom:10px;word-break:break-all; border-radius: 20px; ">
                         <table width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tbody>
                                 <tr>
@@ -5657,7 +5657,7 @@ body.night-mode .process-steps .step-icon {
                                         <img class="successicon" src="https://zgnp-zngp.maillist-manage.com/images/challangeiconenable.jpg" align="absmiddle">
                                     </td>
                                     <td>
-                                        <span id="signupSuccessMsg" style="color: rgb(73, 140, 132); font-family: sans-serif; font-size: 14px;word-break:break-word">&nbsp;&nbsp;Thank you for Signing Up</span>
+                                        <span id="signupSuccessMsg" style="color: rgb(220, 38, 38); font-family: sans-serif; font-size: 14px;word-break:break-word">&nbsp;&nbsp;Thank you for Signing Up</span>
                                     </td>
                                 </tr>
                             </tbody>
@@ -5668,49 +5668,49 @@ body.night-mode .process-steps .step-icon {
                 <form method="POST" id="zcampaignOptinForm" action="https://zgnp-zngp.maillist-manage.com/weboptin.zc" target="_zcSignup">
                     <div id="errorMsgDiv" style="display: none; color: lightgray;">Please fill your email address in.</div><br>
                     <div class="SIGNUP_FLD">
-                        <input type="text" 
-       placeholder="Email" 
-       changeitem="SIGNUP_FORM_FIELD" 
-       name="CONTACT_EMAIL" 
+                        <input type="text"
+       placeholder="Email"
+       changeitem="SIGNUP_FORM_FIELD"
+       name="CONTACT_EMAIL"
        id="EMBED_FORM_EMAIL_LABEL"
        style="
-           width: 100%; 
-           padding: 12px 15px; 
-           border: 2px solid rgba(108, 117, 125, 0.15); 
-           border-radius: 20px; 
-           font-family: 'Inter', sans-serif; 
-           font-size: 1rem; 
-           background: white; 
-           color: #2A2D43; 
-           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+           width: 100%;
+           padding: 12px 15px;
+           border: 2px solid rgba(116, 116, 116, 0.15);
+           border-radius: 20px;
+           font-family: 'Inter', sans-serif;
+           font-size: 1rem;
+           background: white;
+           color: #2e2e2e;
+           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
            transition: all 0.3s ease;
        "
-       onfocus="this.style.borderColor='#6C63FF'; this.style.boxShadow='0 0 0 3px rgba(108, 99, 255, 0.1)';"
-       onblur="this.style.borderColor='rgba(108, 117, 125, 0.15)'; this.style.boxShadow='0 10px 30px rgba(0, 0, 0, 0.1)';">
+       onfocus="this.style.borderColor='#dc2626'; this.style.boxShadow='0 0 0 3px rgba(220, 38, 38, 0.1)';"
+       onblur="this.style.borderColor='rgba(116, 116, 116, 0.15)'; this.style.boxShadow='0 10px 30px rgba(0, 0, 0, 0.1)';">
                     </div><br>
                     <div class="SIGNUP_FLD">
-                        <input type="button" 
-       name="SIGNUP_SUBMIT_BUTTON" 
-       id="zcWebOptin" 
+                        <input type="button"
+       name="SIGNUP_SUBMIT_BUTTON"
+       id="zcWebOptin"
        value="Join Now"
        style="
-           width: 100%; 
-           padding: 12px 15px; 
-           background: #6C63FF; 
-           color: white; 
-           border: none; 
-           border-radius: 20px; 
-           font-family: 'Inter', sans-serif; 
-           font-size: 1rem; 
-           font-weight: 600; 
-           cursor: pointer; 
-           transition: all 0.3s ease; 
-           box-shadow: 0 5px 0 rgba(0, 0, 0, 0.8); 
-           position: relative; 
+           width: 100%;
+           padding: 12px 15px;
+           background: #dc2626;
+           color: white;
+           border: none;
+           border-radius: 20px;
+           font-family: 'Inter', sans-serif;
+           font-size: 1rem;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.3s ease;
+           box-shadow: 0 5px 0 rgba(0, 0, 0, 0.8);
+           position: relative;
            overflow: hidden;
        "
        onmouseover="this.style.background='#dc2626'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 0 rgba(0, 0, 0, 0.2)';"
-       onmouseout="this.style.background='#6C63FF'; this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 0 rgba(0, 0, 0, 0.8)';"
+       onmouseout="this.style.background='#dc2626'; this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 0 rgba(0, 0, 0, 0.8)';"
        onmousedown="this.style.transform='translateY(0)';"
        onmouseup="this.style.transform='translateY(-3px)';">
                     </div>
@@ -5740,7 +5740,7 @@ body.night-mode .process-steps .step-icon {
 </div>
 <input type="hidden" id="signupFormType" value="QuickForm_Horizontal">
 <div id="zcOptinOverLay" oncontextmenu="return false" style="display:none;text-align: center; background-color: rgb(0, 0, 0); opacity: 0.5; z-index: 100; position: fixed; width: 100%; top: 0px; left: 0px; height: 988px;"></div>
-<div id="zcOptinSuccessPopup" style="display:none;z-index: 9999;width: 800px; height: 40%;top: 84px;position: fixed; left: 26%;background-color: #FFFFFF;border-color: #E6E6E6; border-style: solid; border-width: 1px;  box-shadow: 0 1px 10px #424242;padding: 35px;">
+<div id="zcOptinSuccessPopup" style="display:none;z-index: 9999;width: 800px; height: 40%;top: 84px;position: fixed; left: 26%;background-color: #ffffff;border-color: #e6e6e6; border-style: solid; border-width: 1px;  box-shadow: 0 1px 10px #424242;padding: 35px;">
     <span style="position: absolute;top: -16px;right:-14px;z-index:99999;cursor: pointer;" id="closeSuccess">
         <img src="https://zgnp-zngp.maillist-manage.com/images/videoclose.png">
     </span>
@@ -5752,7 +5752,7 @@ body.night-mode .process-steps .step-icon {
 
 </div>
                         </div>
-            
+
             <!-- NEW: Business Registration Row -->
             <div class="business-registration-row">
                 <div class="registration-container">
@@ -5762,8 +5762,8 @@ body.night-mode .process-steps .step-icon {
                             <span class="registration-label">Nigeria:</span>
                             <span class="registration-value">9173179</span>
                         </div>
-                        
-                        <!-- Add more as needed 
+
+                        <!-- Add more as needed
 
                         <div class="registration-item">
                             <span class="registration-label">International:</span>
@@ -5773,7 +5773,7 @@ body.night-mode .process-steps .step-icon {
                     </div>
                 </div>
             </div>
-            
+
             <div class="copyright">
                 <p>&copy; 2026 Boom Innovation Studio. All rights reserved. Courtesy of the Blender Foundation.</p>
             </div>
@@ -5792,7 +5792,7 @@ body.night-mode .process-steps .step-icon {
             <div class="legal-modal-body">
                 <h3>Information We Collect</h3>
                 <p>When you contact us or request a quote, we may collect personal information such as your name, email address, phone number, and project details. This information is used solely to respond to your inquiries and provide our services.</p>
-                
+
                 <h3>How We Use Your Information</h3>
                 <p>We use the information we collect to:</p>
                 <ul>
@@ -5801,13 +5801,13 @@ body.night-mode .process-steps .step-icon {
                     <li>Improve our services</li>
                     <li>Send occasional updates about our studio (only if you subscribe)</li>
                 </ul>
-                
+
                 <h3>Data Protection</h3>
                 <p>We implement appropriate security measures to protect your personal information. We do not sell, trade, or rent your personal information to third parties.</p>
-                
+
                 <h3>Third-Party Services</h3>
                 <p>We use SilentForms to handle contact and quote submissions and Zoho Campaigns for newsletter management. These services have their own privacy policies governing data handling.</p>
-                
+
                 <h3>Your Rights</h3>
                 <p>You have the right to:</p>
                 <ul>
@@ -5816,10 +5816,10 @@ body.night-mode .process-steps .step-icon {
                     <li>Request deletion of your information</li>
                     <li>Opt-out of communications</li>
                 </ul>
-                
+
                 <h3>Contact Us</h3>
                 <p>For privacy-related inquiries, contact us at: info@boomistudio.com</p>
-                
+
                 <p><em>This policy may be updated periodically. Please check back for changes.</em></p>
             </div>
         </div>
@@ -5837,31 +5837,31 @@ body.night-mode .process-steps .step-icon {
             <div class="legal-modal-body">
                 <h3>Acceptance of Terms</h3>
                 <p>By accessing and using Boom Innovation Studio's website and services, you agree to be bound by these Terms and Conditions.</p>
-                
+
                 <h3>Services</h3>
                 <p>We provide 2D and 3D animation, visual effects, and related creative services. All quotes are estimates and final pricing may vary based on project scope changes.</p>
-                
+
                 <h3>Intellectual Property</h3>
                 <p>All content on this website, including animations, designs, and text, is owned by Boom Innovation Studio or licensed to us. You may not reproduce, distribute, or create derivative works without permission.</p>
-                
+
                 <h3>Client Projects</h3>
                 <p>Upon full payment, clients receive ownership of final deliverables as outlined in individual project agreements. We retain the right to display completed work in our portfolio unless otherwise agreed.</p>
-                
+
                 <h3>Payment Terms</h3>
                 <p>Projects typically require a 50% deposit to begin work, with the balance due upon completion. Late payments may incur additional fees.</p>
-                
+
                 <h3>Revisions</h3>
                 <p>We include a reasonable number of revisions in our quotes. Additional revisions may incur extra charges.</p>
-                
+
                 <h3>Limitation of Liability</h3>
                 <p>Boom Innovation Studio shall not be liable for any indirect, incidental, or consequential damages arising from the use of our services or website.</p>
-                
+
                 <h3>Governing Law</h3>
                 <p>These terms are governed by the laws of Uganda and Nigeria, where our studios are located.</p>
-                
+
                 <h3>Changes to Terms</h3>
                 <p>We reserve the right to modify these terms at any time. Continued use of our services constitutes acceptance of changes.</p>
-                
+
                 <h3>Contact</h3>
                 <p>For questions about these terms, contact us at: info@boomistudio.com</p>
             </div>
@@ -5986,13 +5986,13 @@ themeToggle.addEventListener('change', function() {
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.navbar');
         const scrollToTopBtn = document.querySelector('.scroll-to-top');
-        
+
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
-        
+
         // Show/hide scroll to top button
         if (window.scrollY > 300) {
             scrollToTopBtn.classList.add('active');
@@ -6004,7 +6004,7 @@ themeToggle.addEventListener('change', function() {
     // Mobile menu toggle
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    
+
     mobileMenuBtn.addEventListener('click', function() {
         navLinks.classList.toggle('active');
     });
@@ -6013,7 +6013,7 @@ themeToggle.addEventListener('change', function() {
     const quoteBtn = document.getElementById('quote-btn');
     const quoteModal = document.getElementById('quote-modal');
     const closeModal = document.querySelector('.close-modal');
-    
+
     quoteBtn.addEventListener('click', function(e) {
         e.preventDefault();
         quoteModal.style.display = 'flex';
@@ -6021,14 +6021,14 @@ themeToggle.addEventListener('change', function() {
             quoteModal.classList.add('active');
         }, 10);
     });
-    
+
     closeModal.addEventListener('click', function() {
         quoteModal.classList.remove('active');
         setTimeout(() => {
             quoteModal.style.display = 'none';
         }, 300);
     });
-    
+
     window.addEventListener('click', function(e) {
         if (e.target === quoteModal) {
             quoteModal.classList.remove('active');
@@ -6068,30 +6068,30 @@ window.addEventListener('click', function(e) {
     document.addEventListener('DOMContentLoaded', function() {
         // Handle all anchor links including hero button
         const allLinks = document.querySelectorAll('a[href^="#"]');
-        
+
         allLinks.forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 const href = this.getAttribute('href');
-                
+
                 // Skip if it's just "#" (like the quote button)
                 if (href === '#') return;
-                
+
                 e.preventDefault();
-                
+
                 const targetSection = document.querySelector(href);
-                
+
                 if (targetSection) {
                     // Calculate position with navbar offset
                     const navbar = document.querySelector('.navbar');
                     const navbarHeight = navbar ? navbar.offsetHeight : 100;
                     const targetPosition = targetSection.offsetTop - navbarHeight;
-                    
+
                     // Smooth scroll
                     window.scrollTo({
                         top: targetPosition,
                         behavior: 'smooth'
                     });
-                    
+
                     // Close mobile menu if open
                     const navLinks = document.querySelector('.nav-links');
                     if (navLinks && navLinks.classList.contains('active')) {
@@ -6330,7 +6330,7 @@ const blogPosts = {
 document.querySelectorAll('.blog-card').forEach(card => {
     card.addEventListener('click', function(e) {
         if (!e.target.closest('.blog-read-btn')) return;
-        
+
         const blogId = this.getAttribute('data-blog');
         const post = blogPosts[blogId];
 
@@ -6455,7 +6455,7 @@ galleryNextBtn.addEventListener('click', function(e) {
 // Keyboard navigation
 document.addEventListener('keydown', function(e) {
     if (!galleryModal.classList.contains('active')) return;
-    
+
     if (e.key === 'Escape') {
         closeGalleryModal();
     } else if (e.key === 'ArrowLeft') {
@@ -6502,7 +6502,7 @@ legalLinks.forEach(link => {
     link.addEventListener('click', function(e) {
         e.preventDefault();
         const type = this.getAttribute('data-type');
-        
+
         if (type === 'privacy') {
             privacyModal.classList.add('active');
             document.body.style.overflow = 'hidden';
