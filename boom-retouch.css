@@ -110,6 +110,44 @@ body.night-mode .partners .partner-card:hover {
     display: none;
 }
 
+/* Inset footer panel, aligned with the site's main content. */
+footer.site-footer,
+body.night-mode footer.site-footer {
+    width: min(1180px, calc(100% - 32px));
+    margin: 40px auto 24px;
+    padding: clamp(28px, 4vw, 56px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: #121212;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+.site-footer > .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.site-footer .footer-column { min-width: 0; }
+.site-footer .footer-content { gap: 28px; }
+.site-footer .copyright { margin-top: 24px; }
+
+@media (max-width: 992px) {
+    .site-footer .footer-column { flex-basis: calc(50% - 14px); }
+}
+
+@media (max-width: 576px) {
+    footer.site-footer,
+    body.night-mode footer.site-footer {
+        width: calc(100% - 24px);
+        margin-top: 24px;
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+    .site-footer .footer-content { gap: 24px; }
+    .site-footer .footer-column { flex-basis: 100%; margin-bottom: 0; }
+}
+
 /* One switch geometry at every breakpoint; a 44px target around a 30px track. */
 .navbar .theme-toggle {
     position: relative;
