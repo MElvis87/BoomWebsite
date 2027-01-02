@@ -303,3 +303,38 @@ body.night-mode footer.site-footer {
 
     .navbar .nav-links li:last-child a { padding: 10px 12px; }
 }
+/* Education prototype invitation between Contact and the footer. */
+.soma-invitation { padding: 24px 0 40px; }
+.soma-invitation-panel {
+    padding: clamp(28px, 5vw, 60px) clamp(20px, 4vw, 48px);
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.06), transparent 70%), var(--panel-solid);
+    box-shadow: var(--soft-shadow);
+}
+.soma-prototype-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--primary);
+    font-size: .8rem;
+    font-weight: 700;
+}
+.soma-invitation .section-title { margin-bottom: 20px; }
+.soma-invitation-panel > p {
+    max-width: 640px;
+    margin: 0 auto 28px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+}
+.soma-invitation .cta-button { gap: 10px; }
+.soma-link-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
